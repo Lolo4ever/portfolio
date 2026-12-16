@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lorenzo Camargo – Fullstack Engineer & Tech Lead</title>
+  <meta name="description" content="Fullstack engineer and tech lead (React, Node.js, TypeScript, Kotlin). Production systems in automotive, FinTech and IoT. I ship on deadline and grow the people around me." />
+
+  <!-- Optional: uncomment to keep the site out of search engines (only people with the link find it). -->
+  <!-- <meta name="robots" content="noindex" /> -->
+
+  <!-- Social preview. Replace the URL after deploying. -->
+  <meta property="og:title" content="Lorenzo Camargo – Fullstack Engineer & Tech Lead" />
+  <meta property="og:description" content="Production systems across web, mobile and IoT. Tech lead and mentor." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lorenzo-camargo.netlify.app" />
+
+  <style>
+    :root {
+      --bg: #ffffff; --bg-soft: #f5f7fb; --text: #121826; --muted: #5b6577;
+      --border: #e3e7ef; --accent: #3b5bdb; --accent-soft: #e8edff; --radius: 14px;
+      --shadow: 0 6px 24px rgba(18, 24, 38, .06);
+    }
+    [data-theme="dark"] {
+      --bg: #0e1320; --bg-soft: #151b2c; --text: #eef1f8; --muted: #9aa5bb;
+      --border: #263049; --accent: #7c93ff; --accent-soft: #1d2745;
+      --shadow: 0 6px 24px rgba(0, 0, 0, .35);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font: 16px/1.65 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+    section { padding: 72px 0; }
+    section.alt { background: var(--bg-soft); }
+    h1, h2, h3 { line-height: 1.2; margin: 0 0 .5em; }
+    h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); letter-spacing: -.02em; }
+    h2 { font-size: 1.9rem; letter-spacing: -.01em; }
+    h3 { font-size: 1.15rem; }
+    .eyebrow { color: var(--accent); font-weight: 600; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; }
+    .lead { font-size: 1.15rem; color: var(--muted); max-width: 680px; }
+    .muted { color: var(--muted); }
+
+    /* Header */
+    header.site { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 62px; }
+    .nav .brand { font-weight: 700; color: var(--text); }
+    .nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; align-items: center; }
+    .nav ul a { color: var(--muted); font-size: .95rem; }
+    .nav ul a:hover { color: var(--text); text-decoration: none; }
+    .theme-btn { background: none; border: 1px solid var(--border); color: var(--text); border-radius: 999px; width: 36px; height: 36px; cursor: pointer; font-size: 1rem; }
+    @media (max-width: 760px) { .nav ul li.hide-sm { display: none; } }
+
+    /* Hero */
+    .hero { padding: 96px 0 72px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
+    .avatar { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 4px solid var(--accent-soft); background: var(--bg-soft); }
+    @media (max-width: 760px) { .hero-grid { grid-template-columns: 1fr; } .avatar { order: -1; width: 120px; height: 120px; } }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn { display: inline-block; padding: 12px 22px; border-radius: 10px; font-weight: 600; border: 1px solid var(--accent); }
+    .btn.primary { background: var(--accent); color: #fff; }
+    .btn.primary:hover { text-decoration: none; opacity: .92; }
+    .btn.ghost { color: var(--accent); }
+    .btn.ghost:hover { background: var(--accent-soft); text-decoration: none; }
+
+    /* Stats */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 52px; }
+    @media (max-width: 760px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+    .stat { background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+    .stat b { display: block; font-size: 1.6rem; color: var(--accent); }
+    .stat span { color: var(--muted); font-size: .9rem; }
+
+    /* Cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    @media (max-width: 860px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+    .card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
+    .card.mini { padding: 20px; box-shadow: none; }
+    .card.mini h3 { font-size: 1.02rem; margin-bottom: .25em; }
+    .card.mini .meta { color: var(--muted); font-size: .85rem; margin-bottom: 10px; }
+    .card.mini p { font-size: .95rem; margin: 0; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .tag { background: var(--accent-soft); color: var(--accent); font-size: .8rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
+
+    /* Case studies */
+    .case { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; margin-top: 28px; box-shadow: var(--shadow); }
+    .case .case-head { margin-bottom: 16px; }
+    .case .meta { color: var(--muted); font-size: .9rem; margin-bottom: 18px; }
+    .case dl { display: grid; grid-template-columns: 130px 1fr; gap: 14px 24px; margin: 0; }
+    @media (max-width: 760px) { .case dl { grid-template-columns: 1fr; gap: 4px; } .case dd { margin-bottom: 14px; } }
+    .case dt { font-weight: 700; color: var(--accent); }
+    .case dd { margin: 0; }
+    .case ul { margin: 0; padding-left: 18px; }
+    .case li { margin-bottom: 6px; }
+
+    /* Quotes */
+    blockquote { margin: 0; }
+    .quote p { font-size: 1.05rem; margin: 0 0 14px; }
+    .quote cite { font-style: normal; color: var(--muted); font-size: .9rem; display: block; }
+    .quote .mark { font-size: 2.6rem; line-height: 1; color: var(--accent); }
+    .quote .letter-link { display: inline-block; margin-top: 12px; font-weight: 600; }
+
+    /* Timeline */
+    .timeline { border-left: 2px solid var(--border); margin-left: 6px; padding-left: 26px; }
+    .tl-item { position: relative; margin-bottom: 28px; }
+    .tl-item::before { content: ""; position: absolute; left: -33px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+    .tl-item .when { color: var(--muted); font-size: .88rem; }
+
+    footer { padding: 36px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; }
+  </style>
+</head>
+
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top">Lorenzo Camargo</a>
+    <ul>
+      <li class="hide-sm"><a href="#work">Work</a></li>
+      <li class="hide-sm"><a href="#more">More projects</a></li>
+      <li class="hide-sm"><a href="#leadership">Leadership</a></li>
+      <li class="hide-sm"><a href="#skills">Skills</a></li>
+      <li class="hide-sm"><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode">◐</button></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Fullstack Engineer · Tech Lead</p>
+          <h1>I build production systems across web, mobile and IoT, and help teams ship them.</h1>
+          <p class="lead">
+            Five years delivering React / Node.js / TypeScript and Kotlin applications in automotive and FinTech.
+            I own architecture, keep stakeholders aligned, and mentor the people around me.
+          </p>
+          <div class="cta">
+            <a class="btn primary" href="#work">See selected work</a>
+            <a class="btn ghost" href="Lorenzo-Camargo-CV.pdf" download>Download CV</a>
+            <a class="btn ghost" href="#leadership">Read recommendations</a>
+          </div>
+        </div>
+        <!-- Add your photo as photo.jpg next to this file -->
+        <img class="avatar" src="photo.jpg" alt="Portrait of Lorenzo Camargo" onerror="this.style.display='none'" />
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b>1 month early</b><span>Greenfield in-car app, fixed manufacturing deadline</span></div>
+        <div class="stat"><b>15 teams</b><span>Consume the UI component library I helped build</span></div>
+        <div class="stat"><b>20+</b><span>Bank APIs integrated into one Node.js platform</span></div>
+        <div class="stat"><b>3 domains</b><span>Automotive · FinTech · IoT</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SELECTED WORK -->
+  <section id="work" class="alt">
+    <div class="wrap">
+      <p class="eyebrow">Selected work</p>
+      <h2>Three projects, three kinds of problem</h2>
+      <p class="lead">Client work is confidential, so these are case studies rather than live demos.</p>
+
+      <!-- CASE 1: UNIVERSAL GARAGE DOOR OPENER -->
+      <article class="case">
+        <div class="case-head">
+          <h3>1. Universal Garage Door Opener: a greenfield in-car Android app, shipped a month early</h3>
+          <div class="meta">Global premium automotive manufacturer · Tech Lead &amp; Android Developer · Jan 2024 – present</div>
+        </div>
+        <dl>
+          <dt>The challenge</dt>
+          <dd>Deliver a brand-new Android application for the infotainment system of every vehicle leaving the production line from March 2026. The deadline was fixed by the manufacturing ramp-up and could not move. There was no existing codebase.</dd>
+
+          <dt>My role</dt>
+          <dd>Tech Lead for a team of 4, with full ownership of architecture, release quality, delivery and stakeholder communication across design, product, engineering and management. I also represented the Product Owner when needed.</dd>
+
+          <dt>What I did</dt>
+          <dd>
+            <ul>
+              <li>Defined the architecture and roadmap from scratch (Kotlin, Jetpack Compose, Coroutines/Flow, Hilt, MVVM) and set clear boundaries so engineers could work autonomously.</li>
+              <li>Identified risks early and re-planned before they hit the schedule.</li>
+              <li>Went beyond the app layer. I taught myself how the LIN-bus hardware participant that the app controls works, and diagnosed app-to-hardware issues. I turned them into clear proposals and presented them to an interdisciplinary team.</li>
+              <li>Ran live test sessions in the vehicle and defined completion criteria for tickets.</li>
+              <li>Ran a structured handover with code documentation and knowledge-transfer sessions for the successor team.</li>
+            </ul>
+          </dd>
+
+          <dt>Outcome</dt>
+          <dd>The app shipped <b>one month ahead of the production deadline</b>, and the handover left zero loss of momentum.</dd>
+
+          <dt>Follow-up</dt>
+          <dd>I then joined the shared Android UI component library used by <b>15 app teams</b> (about 30 developers on weekly releases). I translated Figma designs into reusable Compose components, kept them backward compatible and agreed release timing with the consuming teams. I also built internal tools and Claude AI skills that <b>cut about 2 days</b> from each component's development time.</dd>
+        </dl>
+        <div class="tags">
+          <span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">Coroutines / Flow</span><span class="tag">Hilt</span><span class="tag">MVVM</span><span class="tag">Unit &amp; instrumented tests</span><span class="tag">Claude Skills</span>
+        </div>
+        <p style="margin:18px 0 0"><a href="letters/reference-letter-universal-garage-door-opener.pdf" target="_blank" rel="noopener">Read the Product Owner's reference letter (PDF) →</a></p>
+      </article>
+
+      <!-- CASE 2: SAMBLA -->
+      <article class="case">
+        <div class="case-head">
+          <h3>2. Sambla Group: a customer platform and 20+ bank integrations</h3>
+          <div class="meta">Sambla Group (Nordic loan broker) · Fullstack &amp; Backend Developer · Feb 2022 – Dec 2023</div>
+        </div>
+        <dl>
+          <dt>The challenge</dt>
+          <dd>Sambla had merged with Advisa and was growing fast. It needed to consolidate many bank integrations onto one platform without disrupting the business. It also wanted a brand-new, customer-facing web product on a tight summer deadline.</dd>
+
+          <dt>My role</dt>
+          <dd>Backend developer on the bank-integration team, then fullstack developer on the "My Pages" self-service product and its notification service.</dd>
+
+          <dt>What I did</dt>
+          <dd>
+            <ul>
+              <li><b>Bank integrations:</b> Integrated 20+ bank APIs (REST, SOAP, SFTP, mail protocols) into a central Node.js platform. For each one I worked directly with the partner bank's stakeholders. I centralized error handling and tracking, improved testability, and built an automation tool that <b>cut integration development time by 20%</b>.</li>
+              <li><b>My Pages (React/TypeScript):</b> Delivered the new product in 6 months. It has secure BankID authentication, a dynamic home page driven by backend queries, Sentry error tracking, and GrowthBook feature flags for A/B testing. I also dockerized the service.</li>
+              <li><b>Notification service:</b> Redesigned it as event-based microservices on message queues, with remotely configurable multi-brand and multi-market parameters so new products can be onboarded faster. I added OpenSearch logging and reduced redundant data requests.</li>
+            </ul>
+          </dd>
+
+          <dt>Outcome</dt>
+          <dd>A secure, user-friendly platform delivered on a hard deadline. A single, scalable integration layer replaced many separate ones. Onboarding and documentation I wrote made the services easier for new developers to pick up.</dd>
+        </dl>
+        <div class="tags">
+          <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Node.js / Express</span><span class="tag">RSMQ</span><span class="tag">GrowthBook</span><span class="tag">Sentry</span><span class="tag">OpenSearch</span><span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">CircleCI</span><span class="tag">OAuth2 / BankID</span>
+        </div>
+        <p style="margin:18px 0 0"><a href="letters/reference-letter-sambla.pdf" target="_blank" rel="noopener">Read the Engineering Manager's feedback letter (PDF) →</a></p>
+      </article>
+
+      <!-- CASE 3: IOT -->
+      <article class="case">
+        <div class="case-head">
+          <h3>3. Edge computing on a Raspberry Pi cluster</h3>
+          <div class="meta">IoT / telecom R&amp;D client (confidential) · System Architect &amp; Backend Developer · 2022</div>
+        </div>
+        <dl>
+          <dt>The challenge</dt>
+          <dd>Proof of concept for edge computing on a cluster of IoT devices in a private cloud that was not fault tolerant by itself. The system still had to stay available and scale.</dd>
+
+          <dt>My role</dt>
+          <dd>System Architect. I chose the technologies, managed the cluster deployment and built the messaging layer.</dd>
+
+          <dt>What I did</dt>
+          <dd>
+            <ul>
+              <li>Deployed a RabbitMQ broker on every node, so nodes could keep communicating even if one stopped responding.</li>
+              <li>Wrote a Python deployment script that connects each Raspberry Pi to the cluster over MQTT, subscribes it to the right topics and sets up the message flow.</li>
+              <li>Designed separate MQTT topics and quality-of-service levels, plus queue priorities, so sensor data and system traffic were treated differently.</li>
+            </ul>
+          </dd>
+
+          <dt>Outcome</dt>
+          <dd>A cluster that ran smoothly and stayed available despite node failures, with a repeatable deployment for every new device.</dd>
+        </dl>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">RabbitMQ</span><span class="tag">MQTT</span><span class="tag">Raspberry Pi</span><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Linux</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- MORE PROJECTS -->
+  <section id="more">
+    <div class="wrap">
+      <p class="eyebrow">More projects</p>
+      <h2>Other work worth knowing about</h2>
+      <p class="lead">Smaller engagements, research and side projects that round out the picture.</p>
+
+      <div class="grid-3" style="margin-top:28px">
+        <div class="card mini">
+          <h3>Feedback App</h3>
+          <div class="meta">Netlight · Backend Developer · 2023</div>
+          <p>Rebuilt Netlight's peer-feedback tool for a team that rotated monthly. I improved the developer workflow and onboarding, ran a workshop to align stakeholders and developers, and designed a logging setup (AWS, Spring Boot Logback, CloudWatch) so issues were easy to trace.</p>
+          <div class="tags"><span class="tag">Java</span><span class="tag">Spring</span><span class="tag">AWS</span><span class="tag">CloudWatch</span></div>
+        </div>
+
+        <div class="card mini">
+          <h3>Train control tools: simulator &amp; log parser</h3>
+          <div class="meta">ALSTOM · Java Developer · Jul – Dec 2021</div>
+          <p>Worked on two tools for ALSTOM's automatic train control system. I owned a Java desktop simulator that lets testers visualize and interact with the state of the train control server, improving its performance and scalability across server versions, fixing bugs in earlier versions and adding automated unit tests. I also turned a slow, monolithic parser for train "black box" logs into a multi-threaded, regex-based tool that is faster and easier to adapt to new log formats.</p>
+          <div class="tags"><span class="tag">Java</span><span class="tag">Swing</span><span class="tag">Maven</span><span class="tag">Jenkins</span><span class="tag">JUnit</span><span class="tag">Parallel programming</span><span class="tag">Regex</span></div>
+        </div>
+
+        <div class="card mini">
+          <h3>Smart Stagelight control App</h3>
+          <div class="meta">INSA Lyon Lean Startup Challenge · Data Modeller · 2021 – 2022</div>
+          <p>Our team won the 2021 innovation challenge with a smartphone app that wirelessly controls professional stage lights, so small venues don't need a lighting engineer. I designed the JSON data model for a Wi-Fi mesh of IoT devices sending about one message per second each.</p>
+          <div class="tags"><span class="tag">Ionic</span><span class="tag">Angular 2</span><span class="tag">Figma</span><span class="tag">IoT</span><span class="tag">JSON</span><span class="tag">Wi-Fi mesh</span><span class="tag">DMX</span></div>
+        </div>
+
+        <div class="card mini">
+          <h3>Convolutional Neural Network research paper</h3>
+          <div class="meta">Exchange semester at POSTECH, South Korea · INSA de Lyon · Spring 2020</div>
+          <p>A 34-page study of deep-learning video trackers. Starting from the linear algebra underneath neural networks, I explained how convolutional trackers learn, then compared two state-of-the-art single-object trackers: MDNet (slower, more precise, learns online and offline) and GOTURN (faster, offline only). The paper concludes which suits which use case: precision-critical work such as surgical robots, or speed-critical work such as traffic control.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">Deep learning</span><span class="tag">CNNs</span><span class="tag">Computer vision</span></div>
+          <p style="margin-top:12px"><a href="papers/cnn-research-paper.pdf" target="_blank" rel="noopener">Read the research paper (PDF) →</a></p>
+        </div>
+
+        <div class="card mini">
+          <h3>Exchange-program web app</h3>
+          <div class="meta">INSA Lyon · Backend Developer · 2019</div>
+          <p>Built the business logic of a three-tier website where students find exchange programs and share reviews. It includes university single sign-on (CAS), an interactive map and a user-content database.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Django</span><span class="tag">REST</span><span class="tag">MySQL</span></div>
+        </div>
+
+        <div class="card mini">
+          <h3>Blockchain from scratch</h3>
+          <div class="meta">Side project</div>
+          <p>Studied consensus algorithms and peer-to-peer systems, then built my own proof-of-work blockchain in JavaScript. It is a distributed database following the longest-chain protocol, with availability and partition tolerance.</p>
+          <div class="tags"><span class="tag">JavaScript</span><span class="tag">Distributed systems</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEADERSHIP -->
+  <section id="leadership" class="alt">
+    <div class="wrap">
+      <p class="eyebrow">Leadership &amp; mentoring</p>
+      <h2>How I work with people</h2>
+      <p class="lead">I try to leave every team stronger than I found it. That means growing people, protecting delivery and making knowledge outlive me.</p>
+
+      <div class="grid-3" style="margin-top:28px">
+        <div class="card">
+          <h3>Mentoring &amp; onboarding</h3>
+          <p>I mentored a junior developer and onboarded a new Product Owner. I also advise POs on breaking epics into tasks. At Netlight I designed onboarding/offboarding for a team that rotated monthly, so newcomers got productive fast.</p>
+        </div>
+        <div class="card">
+          <h3>Delivery leadership</h3>
+          <p>Hard deadlines are about early risk-spotting and clear boundaries. I plan around risks early and keep the team focused, which is how the in-car app shipped a month early.</p>
+        </div>
+        <div class="card">
+          <h3>Knowledge transfer</h3>
+          <p>I leave documentation and a proper handover behind, so a product doesn't depend on any one person. I also run retrospectives, sprint reviews and workshops that align stakeholders and developers.</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:20px">
+        <div class="card">
+          <h3>Culture &amp; community</h3>
+          <p>I took part in Sambla's Culture and Diversity Committee, running workshops and networking for employees from diverse backgrounds. Earlier I chaired a 16-person university department committee: budget, welcoming 100 new students and liaising with companies.</p>
+        </div>
+        <div class="card">
+          <h3>Bridging disciplines</h3>
+          <p>I'm comfortable between design, product, engineering and management. I translate technical trade-offs for non-technical audiences, and business needs for engineers.</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:48px">What colleagues say</h3>
+      <div class="grid-2" style="margin-top:16px">
+        <div class="card quote">
+          <div class="mark">“</div>
+          <blockquote>
+            <p>He assumed the responsible position of Chief Software Engineer and fulfilled it with exceptional expertise, great dedication, and high reliability. He consistently impressed with his motivating demeanor, strong sense of responsibility, as well as his confident and professional communication skills.</p>
+            <p>He proactively created presentations with well-founded solution proposals and skillfully presented these to an interdisciplinary project team.</p>
+          </blockquote>
+          <cite>Paul Rosenkranz, Product Owner, Universal Garage Door Opener · global premium automotive manufacturer · April 2026</cite>
+          <a class="letter-link" href="letters/reference-letter-universal-garage-door-opener.pdf" target="_blank" rel="noopener">Read the full reference letter (PDF) →</a>
+        </div>
+        <div class="card quote">
+          <div class="mark">“</div>
+          <blockquote>
+            <p>When you joined us from the backend team, we expected you to mainly handle backend tasks. But wow, you blew us away by diving into frontend tickets! You've truly over-performed and set the bar high for the self-service team.</p>
+            <p>Taking responsibility for your code and openly seeking help when needed are qualities we greatly admire.</p>
+          </blockquote>
+          <cite>Yamine Ezequiel, Engineering Manager, Sambla Group</cite>
+          <a class="letter-link" href="letters/reference-letter-sambla.pdf" target="_blank" rel="noopener">Read the full feedback letter (PDF) →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <p class="eyebrow">Skills</p>
+      <h2>Toolbox</h2>
+      <div class="grid-3" style="margin-top:24px">
+        <div class="card">
+          <h3>Web &amp; backend</h3>
+          <div class="tags">
+            <span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">React</span><span class="tag">Node.js / Express</span><span class="tag">REST &amp; SOAP</span><span class="tag">Microservices</span><span class="tag">MySQL</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Mobile</h3>
+          <div class="tags">
+            <span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">Coroutines / Flow</span><span class="tag">Room</span><span class="tag">Hilt</span><span class="tag">MVVM</span><span class="tag">Instrumented tests</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Cloud, messaging &amp; IoT</h3>
+          <div class="tags">
+            <span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">CircleCI</span><span class="tag">RabbitMQ</span><span class="tag">MQTT</span><span class="tag">OpenSearch</span><span class="tag">Sentry</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Leadership &amp; process</h3>
+          <div class="tags">
+            <span class="tag">Tech lead</span><span class="tag">Stakeholder management</span><span class="tag">Mentoring</span><span class="tag">Agile / Scrum / Kanban</span><span class="tag">Roadmapping</span><span class="tag">Technical documentation</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>AI-assisted engineering</h3>
+          <div class="tags">
+            <span class="tag">AI prompting</span><span class="tag">Claude Skills</span><span class="tag">Workflow automation</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Languages</h3>
+          <div class="tags">
+            <span class="tag">English (fluent)</span><span class="tag">Portuguese (native)</span><span class="tag">French (native)</span><span class="tag">Spanish (B1)</span><span class="tag">Swedish (beginner)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="alt">
+    <div class="wrap">
+      <p class="eyebrow">Experience</p>
+      <h2>Career timeline</h2>
+      <div class="timeline" style="margin-top:28px">
+        <div class="tl-item">
+          <h3>Tech Lead &amp; Android Developer · Global premium automotive manufacturer</h3>
+          <div class="when">Jan 2024 – present · via Netlight</div>
+          <p>Universal Garage Door Opener app (tech lead, team of 4), then the shared UI component library used by 15 teams.</p>
+        </div>
+        <div class="tl-item">
+          <h3>Fullstack &amp; Backend Developer · Sambla Group</h3>
+          <div class="when">Feb 2022 – Dec 2023 · via Netlight</div>
+          <p>20+ bank integrations, the My Pages platform and the notification service.</p>
+        </div>
+        <div class="tl-item">
+          <h3>System Architect &amp; Backend Developer · IoT / Edge Computing PoC</h3>
+          <div class="when">2022 · via Netlight</div>
+          <p>RabbitMQ/MQTT messaging on a Raspberry Pi cluster.</p>
+        </div>
+        <div class="tl-item">
+          <h3>Java Developer · ALSTOM</h3>
+          <div class="when">Jul – Dec 2021</div>
+          <p>Train-control simulator and a log-parser tool made multi-threaded.</p>
+        </div>
+        <div class="tl-item">
+          <h3>M.Sc. Telecommunications Engineering · INSA de Lyon, France</h3>
+          <div class="when">2015 – 2021 · exchange at POSTECH, South Korea (Jan – Jul 2020)</div>
+          <p>Computer science, computer networks and communication systems.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h2>Let's talk</h2>
+      <p class="lead">I'm open to Fullstack Engineer and Tech Lead roles.</p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:lorenzo.camargo@netlight.com">lorenzo.camargo@netlight.com</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/lorenzocamargo/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn ghost" href="Lorenzo-Camargo-CV.pdf" download>Download CV</a>
+      </div>
+      <p class="muted" style="margin-top:22px">Reference letters:
+        <a href="letters/reference-letter-universal-garage-door-opener.pdf" target="_blank" rel="noopener">Product Owner, Universal Garage Door Opener</a> ·
+        <a href="letters/reference-letter-sambla.pdf" target="_blank" rel="noopener">Engineering Manager, Sambla Group</a>
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> Lorenzo Camargo · French-Brazilian engineer · Client details are anonymized where required.</div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const root = document.documentElement;
+  const saved = localStorage.getItem('theme');
+  if (saved) root.setAttribute('data-theme', saved);
+  else if (matchMedia('(prefers-color-scheme: dark)').matches) root.setAttribute('data-theme', 'dark');
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+  });
+</script>
+</body>
+</html>
