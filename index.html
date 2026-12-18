@@ -4,17 +4,14 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Lorenzo Camargo – Fullstack Engineer & Tech Lead</title>
-  <meta name="description" content="Fullstack engineer and tech lead (React, Node.js, TypeScript, Kotlin). Production systems in automotive, FinTech and IoT. I ship on deadline and grow the people around me." />
-
+  <meta name="description" content="Fullstack engineer and tech lead (React, Node.js, TypeScript, Kotlin). Production systems in automotive and FinTech, a wide toolkit, and hands-on leadership and mentoring." />
   <!-- Optional: uncomment to keep the site out of search engines (only people with the link find it). -->
   <!-- <meta name="robots" content="noindex" /> -->
-
   <!-- Social preview. Replace the URL after deploying. -->
   <meta property="og:title" content="Lorenzo Camargo – Fullstack Engineer & Tech Lead" />
-  <meta property="og:description" content="Production systems across web, mobile and IoT. Tech lead and mentor." />
+  <meta property="og:description" content="Fullstack engineer with a wide toolkit. Tech lead and mentor." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://lorenzo-camargo.netlify.app" />
-
+  <meta property="og:url" content="https://lolo4ever.github.io/portfolio/" />
   <style>
     :root {
       --bg: #ffffff; --bg-soft: #f5f7fb; --text: #121826; --muted: #5b6577;
@@ -138,10 +135,11 @@
       <div class="hero-grid">
         <div>
           <p class="eyebrow">Fullstack Engineer · Tech Lead</p>
-          <h1>I build production systems across web, mobile and IoT, and help teams ship them.</h1>
+          <h1>I build and ship fullstack products, and lead the teams behind them.</h1>
           <p class="lead">
-            Five years delivering React / Node.js / TypeScript and Kotlin applications in automotive and FinTech.
-            I own architecture, keep stakeholders aligned, and mentor the people around me.
+            Five years across React, Node.js and TypeScript on the web and Kotlin and Jetpack Compose on mobile,
+            from architecture and APIs to CI/CD and cloud. I've led engineers, mentored juniors and kept stakeholders
+            aligned on hard deadlines. With a wide toolkit, I pick the right tool for the problem instead of forcing one.
           </p>
           <div class="cta">
             <a class="btn primary" href="#work">See selected work</a>
@@ -157,7 +155,7 @@
         <div class="stat"><b>1 month early</b><span>Greenfield in-car app, fixed manufacturing deadline</span></div>
         <div class="stat"><b>15 teams</b><span>Consume the UI component library I helped build</span></div>
         <div class="stat"><b>20+</b><span>Bank APIs integrated into one Node.js platform</span></div>
-        <div class="stat"><b>3 domains</b><span>Automotive · FinTech · IoT</span></div>
+        <div class="stat"><b>Web + Mobile</b><span>React/Node.js and Kotlin/Compose, both in production</span></div>
       </div>
     </div>
   </section>
@@ -236,33 +234,34 @@
         <p style="margin:18px 0 0"><a href="letters/reference-letter-sambla.pdf" target="_blank" rel="noopener">Read the Engineering Manager's feedback letter (PDF) →</a></p>
       </article>
 
-      <!-- CASE 3: IOT -->
+      <!-- CASE 3: ALSTOM -->
       <article class="case">
         <div class="case-head">
-          <h3>3. Edge computing on a Raspberry Pi cluster</h3>
-          <div class="meta">PoC for telecom R&D client · System Architect &amp; Backend Developer · 2022</div>
+          <h3>3. ALSTOM: train control simulator and log parser</h3>
+          <div class="meta">ALSTOM Rail Control Solutions · Java Developer · Jul – Dec 2021</div>
         </div>
         <dl>
           <dt>The challenge</dt>
-          <dd>Proof of concept for edge computing on a cluster of IoT devices in a private cloud that was not fault tolerant by itself. The system still had to stay available and scale.</dd>
+          <dd>ALSTOM's Rail Control Solutions team builds software for fully automatic, unmanned train control for mining companies. Testers needed a dependable way to see and interact with the state of the train system. Engineers maintaining the product relied on an outdated tool to dig through the raw event logs from the train's "black box".</dd>
 
           <dt>My role</dt>
-          <dd>System Architect. I chose the technologies, managed the cluster deployment and built the messaging layer.</dd>
+          <dd>Java Developer in a Scrum team. I owned two tools used for testing and maintenance: a desktop simulator of the train control server and a log parser.</dd>
 
           <dt>What I did</dt>
           <dd>
             <ul>
-              <li>Deployed a RabbitMQ broker on every node, so nodes could keep communicating even if one stopped responding.</li>
-              <li>Wrote a Python deployment script that connects each Raspberry Pi to the cluster over MQTT, subscribes it to the right topics and sets up the message flow.</li>
-              <li>Designed separate MQTT topics and quality-of-service levels, plus queue priorities, so sensor data and system traffic were treated differently.</li>
+              <li><b>Simulator:</b> Built and owned a Java Swing desktop application that lets a tester visualize the train system in a given situation and interact with it. I improved its efficiency and scalability across different train control server versions and fixed bugs in earlier versions.</li>
+              <li><b>Quality:</b> Added automated unit testing (JUnit) to the project workflow, so changes could be verified before release.</li>
+              <li><b>Log parser:</b> Turned a slow, monolithic parsing algorithm into a multi-threaded one, and switched extraction to a regex-based method so the tool scales and adapts to new log formats.</li>
+              <li><b>Team workflow:</b> Worked with Git and Gerrit code review, Maven builds and Jenkins CI.</li>
             </ul>
           </dd>
 
           <dt>Outcome</dt>
-          <dd>A cluster that ran smoothly and stayed available despite node failures, with a repeatable deployment for every new device.</dd>
+          <dd>A simulation tool with proven performance regardless of the project it was used with, a faster and more adaptable log parser, and well-structured, documented code that is easier for the next developer to work with.</dd>
         </dl>
         <div class="tags">
-          <span class="tag">Python</span><span class="tag">RabbitMQ</span><span class="tag">MQTT</span><span class="tag">Raspberry Pi</span><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Linux</span>
+          <span class="tag">Java</span><span class="tag">Swing</span><span class="tag">XML</span><span class="tag">JUnit</span><span class="tag">Maven</span><span class="tag">Gerrit</span><span class="tag">Jenkins</span><span class="tag">Parallel programming</span><span class="tag">Regex</span>
         </div>
       </article>
     </div>
@@ -284,10 +283,10 @@
         </div>
 
         <div class="card mini">
-          <h3>Train control tools: simulator &amp; log parser</h3>
-          <div class="meta">ALSTOM · Java Developer · Jul – Dec 2021</div>
-          <p>Worked on two tools for ALSTOM's automatic train control system. I owned a Java desktop simulator that lets testers visualize and interact with the state of the train control server, improving its performance and scalability across server versions, fixing bugs in earlier versions and adding automated unit tests. I also turned a slow, monolithic parser for train "black box" logs into a multi-threaded, regex-based tool that is faster and easier to adapt to new log formats.</p>
-          <div class="tags"><span class="tag">Java</span><span class="tag">Swing</span><span class="tag">Maven</span><span class="tag">Jenkins</span><span class="tag">JUnit</span><span class="tag">Parallel programming</span><span class="tag">Regex</span></div>
+          <h3>Edge computing on a Raspberry Pi cluster</h3>
+          <div class="meta">PoC for telecom R&amp;D client · System Architect &amp; Backend Developer · Jan – Jul 2022</div>
+          <p>Proof of concept for edge computing on a cluster of Raspberry Pis. As system architect, I put a RabbitMQ broker on every node and wrote the Python script that connects each Pi over MQTT, with separate topics and quality-of-service levels, so the cluster stayed available even when a node failed.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">RabbitMQ</span><span class="tag">MQTT</span><span class="tag">Raspberry Pi</span><span class="tag">Docker</span><span class="tag">Kubernetes</span></div>
         </div>
 
         <div class="card mini">
@@ -317,8 +316,8 @@
         <div class="card mini">
           <h3>Network Protocols projects</h3>
           <div class="meta">Hands-on learning projects · Computer Networks · 2020 – 2021</div>
-          <p>Three projects where I put my Computer Networks knowledge to the test by building protocols from scratch in different languages. In <b>C</b>, I went from a TCP echo server to a multiplexed TCP/UDP server and a UDP file transfer with stop-and-wait and adaptive timeouts. In <b>Python</b>, I rebuilt TCP's core ideas on top of UDP: sequence numbers, acknowledgements, sliding windows, retransmission and congestion control, with three server variants for different network conditions. In <b>Go</b>, I wrote a group-chat server and client with a custom text protocol, using goroutines and channels to broadcast messages. Each repo documents its known limitations and next steps.</p>
-          <div class="tags"><span class="tag">C</span><span class="tag">Python</span><span class="tag">Go</span><span class="tag">UDP &amp; TCP sockets</span><span class="tag">Congestion control</span><span class="tag">Custom protocols</span><span class="tag">Concurrency</span></div>
+          <p>Three projects where I built network protocols from scratch to test my Computer Networks knowledge in different languages: a TCP-to-UDP file transfer in <b>C</b>, a reliable file transfer with sliding windows and congestion control over UDP in <b>Python</b>, and a group-chat server and client in <b>Go</b>.</p>
+          <div class="tags"><span class="tag">C</span><span class="tag">Python</span><span class="tag">Go</span><span class="tag">UDP &amp; TCP sockets</span><span class="tag">Congestion control</span><span class="tag">Concurrency</span></div>
           <p style="margin-top:12px">
             <a href="https://github.com/Lolo4ever/PRS" target="_blank" rel="noopener">Sockets in C: TCP echo to UDP file transfer →</a><br />
             <a href="https://github.com/Lolo4ever/UPD-With-Congestion-Control/tree/master" target="_blank" rel="noopener">Reliable file transfer over UDP in Python →</a><br />
@@ -392,14 +391,14 @@
       <p class="eyebrow">Skills</p>
       <h2>Toolbox</h2>
       <div class="grid-3" style="margin-top:24px">
-                <div class="card">
+        <div class="card">
           <h3>Programming languages</h3>
           <div class="tags">
             <span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">Kotlin</span><span class="tag">Java</span><span class="tag">Python</span><span class="tag">C</span><span class="tag">Go</span>
           </div>
         </div>
         <div class="card">
-          <h3>Web Fullstack</h3>
+          <h3>Web &amp; backend</h3>
           <div class="tags">
             <span class="tag">React</span><span class="tag">Node.js / Express</span><span class="tag">REST &amp; SOAP</span><span class="tag">Microservices</span><span class="tag">MySQL</span><span class="tag">OAuth2</span>
           </div>
@@ -411,7 +410,7 @@
           </div>
         </div>
         <div class="card">
-          <h3>Networking &amp; Protocols &amp; IoT</h3>
+          <h3>Networking &amp; protocols</h3>
           <div class="tags">
             <span class="tag">TCP/IP &amp; UDP sockets</span><span class="tag">Congestion control</span><span class="tag">Custom protocol design</span><span class="tag">Client-server</span><span class="tag">MQTT</span><span class="tag">RabbitMQ</span><span class="tag">Concurrent programming</span>
           </div>
@@ -419,7 +418,7 @@
         <div class="card">
           <h3>Cloud &amp; DevOps</h3>
           <div class="tags">
-            <span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">CircleCI</span><span class="tag">OpenSearch</span><span class="tag">Sentry</span><span class="tag">Linux</span><span class="tag">Kubernetes</span>
+            <span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">CircleCI</span><span class="tag">OpenSearch</span><span class="tag">Sentry</span><span class="tag">Linux</span>
           </div>
         </div>
         <div class="card">
@@ -462,7 +461,7 @@
         </div>
         <div class="tl-item">
           <h3>System Architect &amp; Backend Developer · IoT / Edge Computing PoC</h3>
-          <div class="when">Jan - Jul 2022</div>
+          <div class="when">Jan – Jul 2022</div>
           <p>RabbitMQ/MQTT messaging on a Raspberry Pi cluster.</p>
         </div>
         <div class="tl-item">
