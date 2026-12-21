@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sambla Group – Lorenzo Camargo</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🖥️</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+
+<header class="nav">
+    <div class="container nav-inner">
+        <a class="brand" href="../index.html" aria-label="Lorenzo Camargo – home">
+            <svg class="brand-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="m8 9 2 2-2 2M12.5 13H15"/>
+            </svg>
+            <span>Lorenzo <b>/</b> Camargo</span>
+        </a>
+        <div class="nav-actions">
+            <a class="btn btn-ghost btn-sm" href="../index.html#experience">← All experience</a>
+            <button class="icon-btn" id="theme-toggle" aria-label="Toggle light/dark theme">◐</button>
+        </div>
+    </div>
+</header>
+
+<main class="container detail">
+    <p class="eyebrow">Experience · 02</p>
+    <h1>Sambla Group</h1>
+    <p class="detail-sub">A customer platform and 20+ bank integrations.</p>
+
+    <dl class="detail-meta">
+        <div><dt>Client</dt><dd>Sambla Group (Nordic loan broker)</dd></div>
+        <div><dt>Role</dt><dd>Fullstack &amp; Backend Developer</dd></div>
+        <div><dt>Period</dt><dd>Feb 2022 – Dec 2023 · via Netlight</dd></div>
+    </dl>
+
+    <div class="media media-banner" data-label="02">
+        <img src="../assets/img/experience/sambla.jpg" alt="" onerror="this.remove()" />
+    </div>
+
+    <section class="detail-block">
+        <h2>The challenge</h2>
+        <p>Sambla had merged with Advisa and was growing fast. It needed to consolidate many bank integrations onto one platform without disrupting the business. It also wanted a brand-new, customer-facing web product on a tight summer deadline.</p>
+    </section>
+
+    <section class="detail-block">
+        <h2>My role</h2>
+        <p>Backend developer on the bank-integration team, then fullstack developer on the "My Pages" self-service product and its notification service.</p>
+    </section>
+
+    <section class="detail-block">
+        <h2>What I did</h2>
+        <ul class="detail-list">
+            <li><strong>Bank integrations:</strong> Integrated 20+ bank APIs (REST, SOAP, SFTP, mail protocols) into a central Node.js platform. For each one I worked directly with the partner bank's stakeholders. I centralized error handling and tracking, improved testability, and built an automation tool that cut integration development time by 20%.</li>
+            <li><strong>My Pages (React/TypeScript):</strong> Delivered the new product in 6 months. It has secure BankID authentication, a dynamic home page driven by backend queries, Sentry error tracking, and GrowthBook feature flags for A/B testing. I also dockerized the service.</li>
+            <li><strong>Notification service:</strong> Redesigned it as event-based microservices on message queues, with remotely configurable multi-brand and multi-market parameters so new products can be onboarded faster. I added OpenSearch logging and reduced redundant data requests.</li>
+        </ul>
+    </section>
+
+    <section class="detail-block">
+        <h2>Outcome</h2>
+        <p>A secure, user-friendly platform delivered on a hard deadline. A single, scalable integration layer replaced many separate ones. Onboarding and documentation I wrote made the services easier for new developers to pick up.</p>
+    </section>
+
+    <section class="detail-block">
+        <h2>Skills</h2>
+        <ul class="chips">
+            <li>React</li><li>TypeScript</li><li>Node.js / Express</li><li>RSMQ</li><li>GrowthBook</li><li>Sentry</li>
+            <li>OpenSearch</li><li>AWS</li><li>Docker</li><li>CircleCI</li><li>OAuth2 / BankID</li>
+        </ul>
+        <p><a class="link" href="../letters/REPLACE_ME_engineering-manager.pdf" target="_blank" rel="noopener">Read the Engineering Manager's feedback letter (PDF) →</a></p>
+    </section>
+
+    <nav class="detail-nav">
+        <a href="automotive-oem.html">← Previous: Automotive OEM</a>
+        <a href="alstom.html">Next: ALSTOM →</a>
+    </nav>
+</main>
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <span>© <span id="year">2026</span> Lorenzo Camargo · Client details are anonymized where required.</span>
+        <a href="../index.html#contact">Get in touch →</a>
+    </div>
+</footer>
+
+</body>
+</html>

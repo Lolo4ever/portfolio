@@ -1,518 +1,364 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Lorenzo Camargo – Fullstack Engineer & Tech Lead</title>
-  <meta name="description" content="Fullstack engineer and tech lead (React, Node.js, TypeScript, Kotlin). Production systems in automotive and FinTech, a wide toolkit, and hands-on leadership and mentoring." />
-  <!-- Optional: uncomment to keep the site out of search engines (only people with the link find it). -->
-  <!-- <meta name="robots" content="noindex" /> -->
-  <!-- Social preview. Replace the URL after deploying. -->
-  <meta property="og:title" content="Lorenzo Camargo – Fullstack Engineer & Tech Lead" />
-  <meta property="og:description" content="Fullstack engineer with a wide toolkit. Tech lead and mentor." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://lolo4ever.github.io/portfolio/" />
-  <style>
-    :root {
-      --bg: #ffffff; --bg-soft: #f5f7fb; --text: #121826; --muted: #5b6577;
-      --border: #e3e7ef; --accent: #3b5bdb; --accent-soft: #e8edff; --radius: 14px;
-      --shadow: 0 6px 24px rgba(18, 24, 38, .06);
-    }
-    [data-theme="dark"] {
-      --bg: #0e1320; --bg-soft: #151b2c; --text: #eef1f8; --muted: #9aa5bb;
-      --border: #263049; --accent: #7c93ff; --accent-soft: #1d2745;
-      --shadow: 0 6px 24px rgba(0, 0, 0, .35);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-    body {
-      margin: 0; background: var(--bg); color: var(--text);
-      font: 16px/1.65 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
-    section { padding: 72px 0; }
-    section.alt { background: var(--bg-soft); }
-    h1, h2, h3 { line-height: 1.2; margin: 0 0 .5em; }
-    h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); letter-spacing: -.02em; }
-    h2 { font-size: 1.9rem; letter-spacing: -.01em; }
-    h3 { font-size: 1.15rem; }
-    .eyebrow { color: var(--accent); font-weight: 600; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; }
-    .lead { font-size: 1.15rem; color: var(--muted); max-width: 680px; }
-    .muted { color: var(--muted); }
-
-    /* Header */
-    header.site { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
-    .nav { display: flex; align-items: center; justify-content: space-between; height: 62px; }
-    .nav .brand { font-weight: 700; color: var(--text); }
-    .nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; align-items: center; }
-    .nav ul a { color: var(--muted); font-size: .95rem; }
-    .nav ul a:hover { color: var(--text); text-decoration: none; }
-    .theme-btn { background: none; border: 1px solid var(--border); color: var(--text); border-radius: 999px; width: 36px; height: 36px; cursor: pointer; font-size: 1rem; }
-    @media (max-width: 760px) { .nav ul li.hide-sm { display: none; } }
-
-    /* Hero */
-    .hero { padding: 96px 0 72px; }
-    .hero-grid { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
-    .avatar { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 4px solid var(--accent-soft); background: var(--bg-soft); }
-    @media (max-width: 760px) { .hero-grid { grid-template-columns: 1fr; } .avatar { order: -1; width: 120px; height: 120px; } }
-    .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-    .btn { display: inline-block; padding: 12px 22px; border-radius: 10px; font-weight: 600; border: 1px solid var(--accent); }
-    .btn.primary { background: var(--accent); color: #fff; }
-    .btn.primary:hover { text-decoration: none; opacity: .92; }
-    .btn.ghost { color: var(--accent); }
-    .btn.ghost:hover { background: var(--accent-soft); text-decoration: none; }
-
-    /* Stats */
-    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 52px; }
-    @media (max-width: 760px) { .stats { grid-template-columns: repeat(2, 1fr); } }
-    .stat { background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
-    .stat b { display: block; font-size: 1.6rem; color: var(--accent); }
-    .stat span { color: var(--muted); font-size: .9rem; }
-
-    /* Cards */
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-    @media (max-width: 860px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
-    .card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
-    .card.mini { padding: 20px; box-shadow: none; }
-    .card.mini h3 { font-size: 1.02rem; margin-bottom: .25em; }
-    .card.mini .meta { color: var(--muted); font-size: .85rem; margin-bottom: 10px; }
-    .card.mini p { font-size: .95rem; margin: 0; }
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    .tag { background: var(--accent-soft); color: var(--accent); font-size: .8rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
-
-    /* Case studies */
-    .case { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; margin-top: 28px; box-shadow: var(--shadow); }
-    .case .case-head { margin-bottom: 16px; }
-    .case .meta { color: var(--muted); font-size: .9rem; margin-bottom: 18px; }
-    .case dl { display: grid; grid-template-columns: 130px 1fr; gap: 14px 24px; margin: 0; }
-    @media (max-width: 760px) { .case dl { grid-template-columns: 1fr; gap: 4px; } .case dd { margin-bottom: 14px; } }
-    .case dt { font-weight: 700; color: var(--accent); }
-    .case dd { margin: 0; }
-    .case ul { margin: 0; padding-left: 18px; }
-    .case li { margin-bottom: 6px; }
-
-    /* Quotes */
-    blockquote { margin: 0; }
-    .quote p { font-size: 1.05rem; margin: 0 0 14px; }
-    .quote cite { font-style: normal; color: var(--muted); font-size: .9rem; display: block; }
-    .quote .mark { font-size: 2.6rem; line-height: 1; color: var(--accent); }
-    .quote .letter-link { display: inline-block; margin-top: 12px; font-weight: 600; }
-
-    /* Timeline */
-    .timeline { border-left: 2px solid var(--border); margin-left: 6px; padding-left: 26px; }
-    .tl-item { position: relative; margin-bottom: 28px; }
-    .tl-item::before { content: ""; position: absolute; left: -33px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
-    .tl-item .when { color: var(--muted); font-size: .88rem; }
-
-    footer { padding: 36px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; }
-  </style>
+  <meta name="description" content="Fullstack engineer and tech lead: React, Node.js, TypeScript, Kotlin and Jetpack Compose." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🖥️</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script src="assets/js/main.js" defer></script>
 </head>
-
 <body>
-<header class="site">
-  <div class="wrap nav">
-    <a class="brand" href="#top">Lorenzo Camargo</a>
-    <ul>
-      <li class="hide-sm"><a href="#work">Work</a></li>
-      <li class="hide-sm"><a href="#more">More projects</a></li>
-      <li class="hide-sm"><a href="#leadership">Leadership</a></li>
-      <li class="hide-sm"><a href="#skills">Skills</a></li>
-      <li class="hide-sm"><a href="#experience">Experience</a></li>
-      <li><a href="#contact">Contact</a></li>
-      <li><button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode">◐</button></li>
-    </ul>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#top" aria-label="Lorenzo Camargo – home">
+      <svg class="brand-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="m8 9 2 2-2 2M12.5 13H15"/>
+      </svg>
+      <span>Lorenzo <b>/</b> Camargo</span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="#experience">Experience</a>
+      <a href="#work">Work</a>
+      <a href="#toolbox">Toolbox</a>
+      <a href="#testimonials">Clients</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle light/dark theme">◐</button>
+      <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
   </div>
 </header>
 
 <main id="top">
-  <!-- HERO -->
-  <section class="hero">
-    <div class="wrap">
-      <div class="hero-grid">
-        <div>
-          <p class="eyebrow">Fullstack Engineer · Tech Lead</p>
-          <h1>I build and ship fullstack products, and lead the teams behind them.</h1>
-          <p class="lead">
-            Five years across React, Node.js and TypeScript on the web and Kotlin and Jetpack Compose on mobile,
-            from architecture and APIs to CI/CD and cloud. I've led engineers, mentored juniors and kept stakeholders
-            aligned on hard deadlines. With a wide toolkit, I pick the right tool for the problem instead of forcing one.
-          </p>
-          <div class="cta">
-            <a class="btn primary" href="#work">See selected work</a>
-            <a class="btn ghost" href="Lorenzo-Camargo-CV.pdf" download>Download CV</a>
-            <a class="btn ghost" href="#leadership">Read recommendations</a>
-          </div>
-        </div>
-        <!-- Add your photo as photo.jpg next to this file -->
-        <img class="avatar" src="photo.jpg" alt="Portrait of Lorenzo Camargo" onerror="this.style.display='none'" />
-      </div>
 
-      <div class="stats">
-        <div class="stat"><b>1 month early</b><span>Greenfield in-car app, fixed manufacturing deadline</span></div>
-        <div class="stat"><b>15 teams</b><span>Consume the UI component library I helped build</span></div>
-        <div class="stat"><b>20+</b><span>Bank APIs integrated into one Node.js platform</span></div>
-        <div class="stat"><b>Web + Mobile</b><span>React/Node.js and Kotlin/Compose, both in production</span></div>
-      </div>
+  <!-- ============ HERO ============ -->
+  <section class="hero container">
+    <p class="eyebrow">Fullstack Engineer · Tech Lead</p>
+    <h1>Lorenzo Camargo</h1>
+    <p class="typed">&gt; I build and ship fullstack products<span class="cursor">_</span></p>
+    <p class="lead">
+      Five years across React, Node.js and TypeScript on the web and Kotlin and Jetpack Compose on mobile,
+      from architecture and APIs to CI/CD and cloud. I've led engineers, mentored juniors and kept stakeholders
+      aligned on hard deadlines. With a wide toolkit, I pick the right tool for the problem instead of forcing one.
+    </p>
+    <div class="hero-links">
+      <a class="btn btn-primary" href="#experience">Experience <span aria-hidden="true">↓</span></a>
+      <a class="btn" href="#testimonials">Read recommendations <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="Lorenzo-Camargo-CV.pdf" download>CV</a>
     </div>
+
+    <ul class="stats">
+      <li><strong>1 month early</strong><span>Greenfield in-car app, fixed manufacturing deadline</span></li>
+      <li><strong>15 teams</strong><span>Consume the UI component library I helped build</span></li>
+      <li><strong>20+</strong><span>Bank APIs integrated into one Node.js platform</span></li>
+      <li><strong>Web + Mobile</strong><span>React/Node.js and Kotlin/Compose, both in production</span></li>
+    </ul>
   </section>
 
-  <!-- SELECTED WORK -->
-  <section id="work" class="alt">
-    <div class="wrap">
-      <p class="eyebrow">Selected work</p>
-      <h2>Three projects, three kinds of problem</h2>
-      <p class="lead">Client work is confidential, so these are case studies rather than live demos.</p>
+  <!-- ============ EXPERIENCE ============ -->
+  <section id="experience" class="section container">
+    <header class="section-head reveal">
+      <span class="chip">01 · Experience</span>
+      <h2>Experience</h2>
+      <p>Client work is confidential, so these are case studies rather than live demos.</p>
+    </header>
 
-      <!-- CASE 1: UNIVERSAL GARAGE DOOR OPENER -->
-      <article class="case">
-        <div class="case-head">
-          <h3>1. Universal Garage Door Opener: a greenfield in-car Android app, shipped a month early</h3>
-          <div class="meta">Global premium automotive manufacturer · Tech Lead &amp; Android Developer · Jan 2024 – present</div>
+    <!-- Experience 1 -->
+    <article class="exp reveal">
+      <div class="exp-head">
+        <h3 class="exp-company">Automotive OEM</h3>
+        <span class="exp-dates">Jan 2024 – Present</span>
+      </div>
+      <p class="exp-role">Tech Lead &amp; Android Developer · via Netlight</p>
+      <a class="exp-card" href="experience/automotive-oem.html">
+        <div class="media" data-label="01">
+          <img src="assets/img/experience/automotive-oem.jpg" alt="" loading="lazy" onerror="this.remove()" />
         </div>
-        <dl>
-          <dt>The challenge</dt>
-          <dd>Deliver a brand-new Android application for the infotainment system of every vehicle leaving the production line from March 2026. The deadline was fixed by the manufacturing ramp-up and could not move. There was no existing codebase.</dd>
-
-          <dt>My role</dt>
-          <dd>Tech Lead for a team of 4, with full ownership of architecture, release quality, delivery and stakeholder communication across design, product, engineering and management. I also represented the Product Owner when needed.</dd>
-
-          <dt>What I did</dt>
-          <dd>
-            <ul>
-              <li>Defined the architecture and roadmap from scratch (Kotlin, Jetpack Compose, Coroutines/Flow, Hilt, MVVM) and set clear boundaries so engineers could work autonomously.</li>
-              <li>Identified risks early and re-planned before they hit the schedule.</li>
-              <li>Went beyond the app layer. I taught myself how the LIN-bus hardware participant that the app controls works, and diagnosed app-to-hardware issues. I turned them into clear proposals and presented them to an interdisciplinary team.</li>
-              <li>Ran live test sessions in the vehicle and defined completion criteria for tickets.</li>
-              <li>Ran a structured handover with code documentation and knowledge-transfer sessions for the successor team.</li>
-            </ul>
-          </dd>
-
-          <dt>Outcome</dt>
-          <dd>The app shipped <b>one month ahead of the production deadline</b>, and the handover left zero loss of momentum.</dd>
-
-          <dt>Follow-up</dt>
-          <dd>I then joined the shared Android UI component library used by <b>15 app teams</b> (about 30 developers on weekly releases). I translated Figma designs into reusable Compose components, kept them backward compatible and agreed release timing with the consuming teams. I also built internal tools and Claude AI skills that <b>cut about 2 days</b> from each component's development time.</dd>
-        </dl>
-        <div class="tags">
-          <span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">Coroutines / Flow</span><span class="tag">Hilt</span><span class="tag">MVVM</span><span class="tag">Unit &amp; instrumented tests</span><span class="tag">Claude Skills</span><span class="tag">Room</span><span class="tag">JUnit</span>
+        <div class="exp-body">
+          <h4>Universal Garage Door Opener</h4>
+          <p class="clamp-2">A greenfield in-car Android app for every new vehicle, shipped a month before a fixed manufacturing deadline.</p>
+          <ul class="tags"><li>Kotlin</li><li>Jetpack Compose</li><li>MVVM</li></ul>
+          <span class="more">View details <span aria-hidden="true">→</span></span>
         </div>
-        <p style="margin:18px 0 0"><a href="letters/reference-letter-universal-garage-door-opener.pdf" target="_blank" rel="noopener">Read the Product Owner's reference letter (PDF) →</a></p>
+      </a>
+    </article>
+
+    <!-- Experience 2 -->
+    <article class="exp reveal">
+      <div class="exp-head">
+        <h3 class="exp-company">Sambla Group</h3>
+        <span class="exp-dates">Feb 2022 – Dec 2023</span>
+      </div>
+      <p class="exp-role">Fullstack &amp; Backend Developer · via Netlight</p>
+      <a class="exp-card" href="experience/sambla-group.html">
+        <div class="media" data-label="02">
+          <img src="assets/img/experience/sambla.jpg" alt="" loading="lazy" onerror="this.remove()" />
+        </div>
+        <div class="exp-body">
+          <h4>Customer platform &amp; 20+ bank integrations</h4>
+          <p class="clamp-2">20+ bank APIs on one Node.js platform, plus the "My Pages" customer web app delivered in 6 months.</p>
+          <ul class="tags"><li>React</li><li>TypeScript</li><li>Node.js</li></ul>
+          <span class="more">View details <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+    </article>
+
+    <!-- Experience 3 -->
+    <article class="exp reveal">
+      <div class="exp-head">
+        <h3 class="exp-company">ALSTOM</h3>
+        <span class="exp-dates">Jul – Dec 2021</span>
+      </div>
+      <p class="exp-role">Java Developer · Rail Control Solutions</p>
+      <a class="exp-card" href="experience/alstom.html">
+        <div class="media" data-label="03">
+          <img src="assets/img/experience/alstom.jpg" alt="" loading="lazy" onerror="this.remove()" />
+        </div>
+        <div class="exp-body">
+          <h4>Train control simulator &amp; log parser</h4>
+          <p class="clamp-2">A Java simulator and a multi-threaded log parser for fully automatic, unmanned train control software.</p>
+          <ul class="tags"><li>Java</li><li>Swing</li><li>JUnit</li></ul>
+          <span class="more">View details <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+    </article>
+  </section>
+
+  <!-- ============ SELECTED WORK ============ -->
+  <section id="work" class="section container">
+    <header class="section-head reveal">
+      <span class="chip">02 · Selected Work</span>
+      <h2>Selected Work</h2>
+      <p>Smaller engagements, research and side projects that round out the picture.</p>
+    </header>
+
+    <!-- TODO: replace every REPLACE_ME href with the real link from your old index.html -->
+    <div class="work-grid">
+
+      <article class="work-card reveal">
+        <span class="num">01</span>
+        <h3>Feedback App</h3>
+        <p class="meta">Netlight · Backend Developer · 2023</p>
+        <p>Rebuilt Netlight's peer-feedback tool for a team that rotated monthly: better onboarding, a stakeholder workshop, and a traceable logging setup.</p>
+        <ul class="tags"><li>Java</li><li>Spring</li><li>AWS</li><li>CloudWatch</li></ul>
       </article>
 
-      <!-- CASE 2: SAMBLA -->
-      <article class="case">
-        <div class="case-head">
-          <h3>2. Sambla Group: a customer platform and 20+ bank integrations</h3>
-          <div class="meta">Sambla Group (Nordic loan broker) · Fullstack &amp; Backend Developer · Feb 2022 – Dec 2023</div>
-        </div>
-        <dl>
-          <dt>The challenge</dt>
-          <dd>Sambla had merged with Advisa and was growing fast. It needed to consolidate many bank integrations onto one platform without disrupting the business. It also wanted a brand-new, customer-facing web product on a tight summer deadline.</dd>
-
-          <dt>My role</dt>
-          <dd>Backend developer on the bank-integration team, then fullstack developer on the "My Pages" self-service product and its notification service.</dd>
-
-          <dt>What I did</dt>
-          <dd>
-            <ul>
-              <li><b>Bank integrations:</b> Integrated 20+ bank APIs (REST, SOAP, SFTP, mail protocols) into a central Node.js platform. For each one I worked directly with the partner bank's stakeholders. I centralized error handling and tracking, improved testability, and built an automation tool that <b>cut integration development time by 20%</b>.</li>
-              <li><b>My Pages (React/TypeScript):</b> Delivered the new product in 6 months. It has secure BankID authentication, a dynamic home page driven by backend queries, Sentry error tracking, and GrowthBook feature flags for A/B testing. I also dockerized the service.</li>
-              <li><b>Notification service:</b> Redesigned it as event-based microservices on message queues, with remotely configurable multi-brand and multi-market parameters so new products can be onboarded faster. I added OpenSearch logging and reduced redundant data requests.</li>
-            </ul>
-          </dd>
-
-          <dt>Outcome</dt>
-          <dd>A secure, user-friendly platform delivered on a hard deadline. A single, scalable integration layer replaced many separate ones. Onboarding and documentation I wrote made the services easier for new developers to pick up.</dd>
-        </dl>
-        <div class="tags">
-          <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Node.js / Express</span><span class="tag">RSMQ</span><span class="tag">GrowthBook</span><span class="tag">Sentry</span><span class="tag">OpenSearch</span><span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">CircleCI</span><span class="tag">OAuth2 / BankID</span>
-        </div>
-        <p style="margin:18px 0 0"><a href="letters/reference-letter-sambla.pdf" target="_blank" rel="noopener">Read the Engineering Manager's feedback letter (PDF) →</a></p>
+      <article class="work-card reveal">
+        <span class="num">02</span>
+        <h3>Edge computing on a Raspberry Pi cluster</h3>
+        <p class="meta">Telecom R&amp;D client · System Architect · Jan – Jul 2022</p>
+        <p>A RabbitMQ broker on every node and a Python script connecting each Pi over MQTT, so the cluster stays available even when a node fails.</p>
+        <ul class="tags"><li>Python</li><li>RabbitMQ</li><li>MQTT</li><li>Kubernetes</li></ul>
+        <a class="link" href="https://github.com/Lolo4ever/REPLACE_ME" target="_blank" rel="noopener">See the GitHub sample project →</a>
       </article>
 
-      <!-- CASE 3: ALSTOM -->
-      <article class="case">
-        <div class="case-head">
-          <h3>3. ALSTOM: train control simulator and log parser</h3>
-          <div class="meta">ALSTOM Rail Control Solutions · Java Developer · Jul – Dec 2021</div>
-        </div>
-        <dl>
-          <dt>The challenge</dt>
-          <dd>ALSTOM's Rail Control Solutions team builds software for fully automatic, unmanned train control for mining companies. Testers needed a dependable way to see and interact with the state of the train system. Engineers maintaining the product relied on an outdated tool to dig through the raw event logs from the train's "black box".</dd>
+      <article class="work-card reveal">
+        <span class="num">03</span>
+        <h3>Smart Stagelight control app</h3>
+        <p class="meta">INSA Lyon Lean Startup Challenge · Data Modeller · 2021 – 2022</p>
+        <p>Winner of the 2021 innovation challenge: a phone app that wirelessly controls pro stage lights, so small venues don't need a lighting engineer.</p>
+        <ul class="tags"><li>TypeScript</li><li>Ionic</li><li>IoT</li><li>DMX</li></ul>
+        <a class="link" href="https://github.com/Lolo4ever/REPLACE_ME" target="_blank" rel="noopener">See the GitHub project →</a>
+      </article>
 
-          <dt>My role</dt>
-          <dd>Java Developer in a Scrum team. I owned two tools used for testing and maintenance: a desktop simulator of the train control server and a log parser.</dd>
+      <article class="work-card reveal">
+        <span class="num">04</span>
+        <h3>Convolutional Neural Network research paper</h3>
+        <p class="meta">POSTECH exchange · INSA de Lyon · Spring 2020</p>
+        <p>A 34-page study comparing two single-object video trackers, MDNet (more precise) and GOTURN (faster), and which use case suits each.</p>
+        <ul class="tags"><li>Python</li><li>NumPy</li><li>Deep learning</li><li>CNNs</li></ul>
+        <a class="link" href="papers/REPLACE_ME.pdf" target="_blank" rel="noopener">Read the research paper (PDF) →</a>
+      </article>
 
-          <dt>What I did</dt>
-          <dd>
-            <ul>
-              <li><b>Simulator:</b> Built and owned a Java Swing desktop application that lets a tester visualize the train system in a given situation and interact with it. I improved its efficiency and scalability across different train control server versions and fixed bugs in earlier versions.</li>
-              <li><b>Quality:</b> Added automated unit testing (JUnit) to the project workflow, so changes could be verified before release.</li>
-              <li><b>Log parser:</b> Turned a slow, monolithic parsing algorithm into a multi-threaded one, and switched extraction to a regex-based method so the tool scales and adapts to new log formats.</li>
-              <li><b>Team workflow:</b> Worked with Git and Gerrit code review, Maven builds and Jenkins CI.</li>
-            </ul>
-          </dd>
+      <article class="work-card reveal">
+        <span class="num">05</span>
+        <h3>Exchange-program web app</h3>
+        <p class="meta">INSA Lyon Master's Project · Backend Developer · 2019</p>
+        <p>The business logic of a three-tier site where students find exchange programs and share reviews: university SSO (CAS), a map and a content database.</p>
+        <ul class="tags"><li>Python</li><li>Django</li><li>REST</li><li>MySQL</li></ul>
+        <a class="link" href="https://github.com/Lolo4ever/REPLACE_ME" target="_blank" rel="noopener">See the GitHub project →</a>
+      </article>
 
-          <dt>Outcome</dt>
-          <dd>A simulation tool with proven performance regardless of the project it was used with, a faster and more adaptable log parser, and well-structured, documented code that is easier for the next developer to work with.</dd>
-        </dl>
-        <div class="tags">
-          <span class="tag">Java</span><span class="tag">Swing</span><span class="tag">XML</span><span class="tag">JUnit</span><span class="tag">Maven</span><span class="tag">Gerrit</span><span class="tag">Jenkins</span><span class="tag">Parallel programming</span><span class="tag">Regex</span>
+      <article class="work-card reveal">
+        <span class="num">06</span>
+        <h3>Network Protocols projects</h3>
+        <p class="meta">Computer Networks · 2020 – 2021</p>
+        <p>Three protocols built from scratch: TCP-to-UDP file transfer in C, reliable transfer with congestion control in Python, and a group-chat server in Go.</p>
+        <ul class="tags"><li>C</li><li>Python</li><li>Go</li><li>UDP &amp; TCP</li></ul>
+        <div class="links">
+          <a class="link" href="https://github.com/Lolo4ever/REPLACE_ME" target="_blank" rel="noopener">Sockets in C →</a>
+          <a class="link" href="https://github.com/Lolo4ever/REPLACE_ME" target="_blank" rel="noopener">Reliable UDP in Python →</a>
+          <a class="link" href="https://github.com/Lolo4ever/REPLACE_ME" target="_blank" rel="noopener">Group chat in Go →</a>
         </div>
       </article>
+
     </div>
   </section>
 
-  <!-- MORE PROJECTS -->
-  <section id="more">
-    <div class="wrap">
-      <p class="eyebrow">More projects</p>
-      <h2>Other work worth knowing about</h2>
-      <p class="lead">Smaller engagements, research and side projects that round out the picture.</p>
-
-      <div class="grid-3" style="margin-top:28px">
-        <div class="card mini">
-          <h3>Feedback App</h3>
-          <div class="meta">Netlight · Backend Developer · 2023</div>
-          <p>Rebuilt Netlight's peer-feedback tool for a team that rotated monthly. I improved the developer workflow and onboarding, ran a workshop to align stakeholders and developers, and designed a logging setup (AWS, Spring Boot Logback, CloudWatch) so issues were easy to trace.</p>
-          <div class="tags"><span class="tag">Java</span><span class="tag">Spring</span><span class="tag">AWS</span><span class="tag">CloudWatch</span></div>
-        </div>
-
-        <div class="card mini">
-          <h3>Edge computing on a Raspberry Pi cluster</h3>
-          <div class="meta">PoC for telecom R&amp;D client · System Architect &amp; Backend Developer · Jan – Jul 2022</div>
-          <p>Proof of concept for edge computing on a cluster of Raspberry Pis. As system architect, I put a RabbitMQ broker on every node and wrote the Python script that connects each Pi over MQTT, with separate topics and quality-of-service levels, so the cluster stayed available even when a node failed.</p>
-          <div class="tags"><span class="tag">Python</span><span class="tag">RabbitMQ</span><span class="tag">MQTT</span><span class="tag">Raspberry Pi</span><span class="tag">Docker</span><span class="tag">Kubernetes</span></div>
-          <p style="margin-top:12px"><a href="https://github.com/Lolo4ever/edge.computing.cloud.iot" target="_blank" rel="noopener">See the Github sample project →</a></p>
-        </div>
-
-        <div class="card mini">
-          <h3>Smart Stagelight control App</h3>
-          <div class="meta">INSA Lyon Lean Startup Challenge · Data Modeller · 2021 – 2022</div>
-          <p>Our team won the 2021 innovation challenge with a smartphone app that wirelessly controls professional stage lights, so small venues don't need a lighting engineer. I designed the JSON data model for a Wi-Fi mesh of IoT devices sending about one message per second each.</p>
-          <div class="tags"><span class="tag">Typescript</span><span class="tag">Ionic</span><span class="tag">Angular 2</span><span class="tag">Figma</span><span class="tag">IoT</span><span class="tag">JSON</span><span class="tag">Wi-Fi mesh</span><span class="tag">DMX</span></div>
-          <p style="margin-top:12px"><a href="https://github.com/Ledz-go" target="_blank" rel="noopener">See the Github project →</a></p>
-        </div>
-
-        <div class="card mini">
-          <h3>Convolutional Neural Network research paper</h3>
-          <div class="meta">Exchange semester at POSTECH, South Korea · INSA de Lyon · Spring 2020</div>
-          <p>A 34-page study of deep-learning video trackers. Starting from the linear algebra underneath neural networks, I explained how convolutional trackers learn, then compared two state-of-the-art single-object trackers: MDNet (slower, more precise, learns online and offline) and GOTURN (faster, offline only). The paper concludes which suits which use case: precision-critical work such as surgical robots, or speed-critical work such as traffic control.</p>
-          <div class="tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">Deep learning</span><span class="tag">CNNs</span><span class="tag">Computer vision</span></div>
-          <p style="margin-top:12px"><a href="papers/cnn-research-paper.pdf" target="_blank" rel="noopener">Read the research paper (PDF) →</a></p>
-        </div>
-
-        <div class="card mini">
-          <h3>Exchange-program web app</h3>
-          <div class="meta">INSA Lyon Master's Project · Backend Developer · 2019</div>
-          <p>Built the business logic of a three-tier website where students find exchange programs and share reviews. It includes university single sign-on (CAS), an interactive map and a user-content database.</p>
-          <div class="tags"><span class="tag">Python</span><span class="tag">Django</span><span class="tag">REST</span><span class="tag">MySQL</span></div>
-          <p style="margin-top:12px"><a href="https://github.com/MaxMichel2/PWEB" target="_blank" rel="noopener">See the Github project →</a></p>
-        </div>
-
-        <div class="card mini">
-          <h3>Network Protocols projects</h3>
-          <div class="meta">Hands-on learning projects · Computer Networks · 2020 – 2021</div>
-          <p>Three projects where I built network protocols from scratch to test my Computer Networks knowledge in different languages: a TCP-to-UDP file transfer in <b>C</b>, a reliable file transfer with sliding windows and congestion control over UDP in <b>Python</b>, and a group-chat server and client in <b>Go</b>.</p>
-          <div class="tags"><span class="tag">C</span><span class="tag">Python</span><span class="tag">Go</span><span class="tag">UDP &amp; TCP sockets</span><span class="tag">Congestion control</span><span class="tag">Concurrency</span></div>
-          <p style="margin-top:12px">
-            <a href="https://github.com/Lolo4ever/PRS" target="_blank" rel="noopener">Sockets in C: TCP echo to UDP file transfer →</a><br />
-            <a href="https://github.com/Lolo4ever/UPD-With-Congestion-Control/tree/master" target="_blank" rel="noopener">Reliable file transfer over UDP in Python →</a><br />
-            <a href="https://github.com/Lolo4ever/Golang-Messenger/tree/main" target="_blank" rel="noopener">Group chat in Go →</a>
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- LEADERSHIP -->
-  <section id="leadership" class="alt">
-    <div class="wrap">
-      <p class="eyebrow">Leadership &amp; mentoring</p>
-      <h2>How I work with people</h2>
-      <p class="lead">I try to leave every team stronger than I found it. That means growing people, protecting delivery and making knowledge outlive me.</p>
-
-      <div class="grid-3" style="margin-top:28px">
-        <div class="card">
-          <h3>Mentoring &amp; onboarding</h3>
-          <p>I mentored a junior developer and onboarded a new Product Owner. I also advise POs on breaking epics into tasks. At Netlight I designed onboarding/offboarding for a team that rotated monthly, so newcomers got productive fast.</p>
-        </div>
-        <div class="card">
-          <h3>Delivery leadership</h3>
-          <p>Hard deadlines are about early risk-spotting and clear boundaries. I plan around risks early and keep the team focused, which is how the in-car app shipped a month early.</p>
-        </div>
-        <div class="card">
-          <h3>Knowledge transfer</h3>
-          <p>I leave documentation and a proper handover behind, so a product doesn't depend on any one person. I also run retrospectives, sprint reviews and workshops that align stakeholders and developers.</p>
-        </div>
-      </div>
-
-      <div class="grid-2" style="margin-top:20px">
-        <div class="card">
-          <h3>Culture &amp; community</h3>
-          <p>I took part in Sambla's Culture and Diversity Committee, running workshops and networking for employees from diverse backgrounds. Earlier I chaired a 16-person university department committee: budget, welcoming 100 new students and liaising with companies.</p>
-        </div>
-        <div class="card">
-          <h3>Bridging disciplines</h3>
-          <p>I'm comfortable between design, product, engineering and management. I translate technical trade-offs for non-technical audiences, and business needs for engineers.</p>
-        </div>
-      </div>
-
-      <h3 style="margin-top:48px">What colleagues say</h3>
-      <div class="grid-2" style="margin-top:16px">
-        <div class="card quote">
-          <div class="mark">“</div>
-          <blockquote>
-            <p>He assumed the responsible position of Chief Software Engineer and fulfilled it with exceptional expertise, great dedication, and high reliability. He consistently impressed with his motivating demeanor, strong sense of responsibility, as well as his confident and professional communication skills.</p>
-            <p>He proactively created presentations with well-founded solution proposals and skillfully presented these to an interdisciplinary project team.</p>
-          </blockquote>
-          <cite>Paul Rosenkranz, Product Owner, Universal Garage Door Opener · global premium automotive manufacturer · April 2026</cite>
-          <a class="letter-link" href="letters/reference-letter-universal-garage-door-opener.pdf" target="_blank" rel="noopener">Read the full reference letter (PDF) →</a>
-        </div>
-        <div class="card quote">
-          <div class="mark">“</div>
-          <blockquote>
-            <p>When you joined us from the backend team, we expected you to mainly handle backend tasks. But wow, you blew us away by diving into frontend tickets! You've truly over-performed and set the bar high for the self-service team.</p>
-            <p>Taking responsibility for your code and openly seeking help when needed are qualities we greatly admire.</p>
-          </blockquote>
-          <cite>Yamine Ezequiel, Engineering Manager, Sambla Group</cite>
-          <a class="letter-link" href="letters/reference-letter-sambla.pdf" target="_blank" rel="noopener">Read the full feedback letter (PDF) →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section id="skills">
-    <div class="wrap">
-      <p class="eyebrow">Skills</p>
+  <!-- ============ TOOLBOX ============ -->
+  <section id="toolbox" class="section container">
+    <header class="section-head reveal">
+      <span class="chip">03 · Toolbox</span>
       <h2>Toolbox</h2>
-      <div class="grid-3" style="margin-top:24px">
-        <div class="card">
-          <h3>Programming languages</h3>
-          <div class="tags">
-            <span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">Kotlin</span><span class="tag">Java</span><span class="tag">Python</span><span class="tag">C</span><span class="tag">Go</span>
+      <p>A wide toolkit: I pick the right tool for the problem instead of forcing one.</p>
+    </header>
+
+    <div class="toolbox-grid">
+      <article class="tool-card reveal">
+        <h3>Programming languages</h3>
+        <ul class="chips"><li>TypeScript</li><li>JavaScript</li><li>Kotlin</li><li>Java</li><li>Python</li><li>C</li><li>Go</li></ul>
+      </article>
+      <article class="tool-card reveal">
+        <h3>Web &amp; backend</h3>
+        <ul class="chips"><li>React</li><li>Node.js / Express</li><li>REST &amp; SOAP</li><li>Microservices</li><li>MySQL</li><li>OAuth2</li><li>HTTPS</li><li>Unit Test</li></ul>
+      </article>
+      <article class="tool-card reveal">
+        <h3>Mobile</h3>
+        <ul class="chips"><li>Kotlin</li><li>Jetpack Compose</li><li>Coroutines / Flow</li><li>Room</li><li>Hilt</li><li>MVVM</li><li>Instrumented tests</li></ul>
+      </article>
+      <article class="tool-card reveal">
+        <h3>Networking &amp; protocols</h3>
+        <ul class="chips"><li>TCP/IP &amp; UDP sockets</li><li>Congestion control</li><li>Custom protocol design</li><li>Client-server</li><li>MQTT</li><li>RabbitMQ</li><li>Concurrent programming</li></ul>
+      </article>
+      <article class="tool-card reveal">
+        <h3>Cloud &amp; DevOps</h3>
+        <ul class="chips"><li>AWS</li><li>Docker</li><li>GitHub Actions</li><li>CircleCI</li><li>OpenSearch</li><li>Sentry</li><li>Linux</li></ul>
+      </article>
+      <article class="tool-card reveal">
+        <h3>Leadership &amp; process</h3>
+        <ul class="chips"><li>Tech lead</li><li>Stakeholder management</li><li>Mentoring</li><li>Agile / Scrum / Kanban</li><li>TDD</li><li>Roadmapping</li><li>Technical documentation</li></ul>
+      </article>
+      <article class="tool-card reveal">
+        <h3>AI-assisted engineering</h3>
+        <ul class="chips"><li>AI prompting</li><li>Claude Skills</li><li>Workflow automation</li></ul>
+      </article>
+      <article class="tool-card reveal">
+        <h3>Spoken languages</h3>
+        <ul class="chips"><li>English (fluent)</li><li>Portuguese (native)</li><li>French (native)</li><li>Spanish (B1)</li><li>Swedish (beginner)</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ WHAT CLIENTS SAY ============ -->
+  <section id="testimonials" class="section container">
+    <header class="section-head center reveal">
+      <span class="chip chip-green">Testimonials</span>
+      <h2 class="caps">What clients say</h2>
+    </header>
+
+    <div class="carousel reveal" data-carousel aria-roledescription="carousel" aria-label="Recommendations">
+      <div class="t-stack">
+
+        <figure class="t-card">
+          <div class="avatar" aria-hidden="true">PR</div>
+          <div class="t-content">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <blockquote>
+              <p>He assumed the responsible position of Chief Software Engineer and fulfilled it with exceptional expertise, great dedication, and high reliability. He consistently impressed with his motivating demeanor, strong sense of responsibility, as well as his confident and professional communication skills.</p>
+              <p>He proactively created presentations with well-founded solution proposals and skillfully presented these to an interdisciplinary project team.</p>
+            </blockquote>
+            <figcaption>
+              <strong class="t-name">Paul Rosenkranz</strong>
+              <span>Product Owner, Universal Garage Door Opener</span>
+              <span>Global premium automotive manufacturer · April 2026</span>
+              <a class="link" href="letters/REPLACE_ME_product-owner.pdf" target="_blank" rel="noopener">Read the full reference letter (PDF) →</a>
+            </figcaption>
           </div>
-        </div>
-        <div class="card">
-          <h3>Web &amp; backend</h3>
-          <div class="tags">
-            <span class="tag">React</span><span class="tag">Node.js / Express</span><span class="tag">REST &amp; SOAP</span><span class="tag">Microservices</span><span class="tag">MySQL</span><span class="tag">OAuth2</span><span class="tag">HTTPS</span><span class="tag">Unit Test</span>
+        </figure>
+
+        <figure class="t-card">
+          <div class="avatar" aria-hidden="true">YE</div>
+          <div class="t-content">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <blockquote>
+              <p>When you joined us from the backend team, we expected you to mainly handle backend tasks. But wow, you blew us away by diving into frontend tickets! You've truly over-performed and set the bar high for the self-service team.</p>
+              <p>Taking responsibility for your code and openly seeking help when needed are qualities we greatly admire.</p>
+            </blockquote>
+            <figcaption>
+              <strong class="t-name">Yamine Ezequiel</strong>
+              <span>Engineering Manager</span>
+              <span>Sambla Group</span>
+              <a class="link" href="letters/REPLACE_ME_engineering-manager.pdf" target="_blank" rel="noopener">Read the full feedback letter (PDF) →</a>
+            </figcaption>
           </div>
-        </div>
-        <div class="card">
-          <h3>Mobile</h3>
-          <div class="tags">
-            <span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">Coroutines / Flow</span><span class="tag">Room</span><span class="tag">Hilt</span><span class="tag">MVVM</span><span class="tag">Instrumented tests</span>
-          </div>
-        </div>
-        <div class="card">
-          <h3>Networking &amp; protocols</h3>
-          <div class="tags">
-            <span class="tag">TCP/IP &amp; UDP sockets</span><span class="tag">Congestion control</span><span class="tag">Custom protocol design</span><span class="tag">Client-server</span><span class="tag">MQTT</span><span class="tag">RabbitMQ</span><span class="tag">Concurrent programming</span>
-          </div>
-        </div>
-        <div class="card">
-          <h3>Cloud &amp; DevOps</h3>
-          <div class="tags">
-            <span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">CircleCI</span><span class="tag">OpenSearch</span><span class="tag">Sentry</span><span class="tag">Linux</span>
-          </div>
-        </div>
-        <div class="card">
-          <h3>Leadership &amp; process</h3>
-          <div class="tags">
-            <span class="tag">Tech lead</span><span class="tag">Stakeholder management</span><span class="tag">Mentoring</span><span class="tag">Agile / Scrum / Kanban</span><span class="tag">TDD</span><span class="tag">Roadmapping</span><span class="tag">Technical documentation</span>
-          </div>
-        </div>
-        <div class="card">
-          <h3>AI-assisted engineering</h3>
-          <div class="tags">
-            <span class="tag">AI prompting</span><span class="tag">Claude Skills</span><span class="tag">Workflow automation</span>
-          </div>
-        </div>
-        <div class="card">
-          <h3>Spoken languages</h3>
-          <div class="tags">
-            <span class="tag">English (fluent)</span><span class="tag">Portuguese (native)</span><span class="tag">French (native)</span><span class="tag">Spanish (B1)</span><span class="tag">Swedish (beginner)</span>
-          </div>
-        </div>
+        </figure>
+
+      </div>
+
+      <button class="t-btn prev" aria-label="Previous recommendation">←</button>
+      <button class="t-btn next" aria-label="Next recommendation">→</button>
+      <p class="t-count" aria-live="polite"><span data-current>1</span> / <span data-total>2</span></p>
+    </div>
+  </section>
+
+  <!-- ============ CAREER TIMELINE ============ -->
+  <section id="timeline" class="section container">
+    <header class="section-head reveal">
+      <span class="chip">05 · Career Timeline</span>
+      <h2>Career Timeline</h2>
+    </header>
+
+    <ol class="timeline">
+      <li class="reveal">
+        <h3>Tech Lead &amp; Android Developer · Global premium automotive manufacturer</h3>
+        <p class="when">Jan 2024 – present · via Netlight</p>
+        <p>Universal Garage Door Opener app (tech lead, team of 4), then the shared UI component library used by 15 teams.</p>
+      </li>
+      <li class="reveal">
+        <h3>Fullstack &amp; Backend Developer · Sambla Group</h3>
+        <p class="when">Feb 2022 – Dec 2023 · via Netlight</p>
+        <p>20+ bank integrations, the My Pages platform and the notification service.</p>
+      </li>
+      <li class="reveal">
+        <h3>System Architect &amp; Backend Developer · IoT / Edge Computing PoC</h3>
+        <p class="when">Jan – Jul 2022</p>
+        <p>RabbitMQ/MQTT messaging on a Raspberry Pi cluster.</p>
+      </li>
+      <li class="reveal">
+        <h3>Java Developer · ALSTOM</h3>
+        <p class="when">Jul – Dec 2021</p>
+        <p>Train-control simulator and a log-parser tool made multi-threaded.</p>
+      </li>
+      <li class="reveal">
+        <h3>M.Sc. Telecommunications Engineering · INSA de Lyon, France</h3>
+        <p class="when">2015 – 2021 · exchange at POSTECH, South Korea (Jan – Jul 2020)</p>
+        <p>Computer science, computer networks and communication systems.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============ GET IN TOUCH ============ -->
+  <section id="contact" class="section container">
+    <div class="contact reveal">
+      <span class="chip">06 · Get in touch</span>
+      <h2>Get in touch</h2>
+      <p class="lead">I'm open to Fullstack Engineer and Tech Lead roles. Let's talk.</p>
+      <div class="hero-links">
+        <a class="btn btn-primary" href="mailto:lorenzo.camargo@netlight.com">lorenzo.camargo@netlight.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/lorenzocamargo/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/Lolo4ever" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-ghost" href="Lorenzo-Camargo-CV.pdf" download>Download CV</a>
       </div>
     </div>
   </section>
 
-  <!-- EXPERIENCE -->
-  <section id="experience" class="alt">
-    <div class="wrap">
-      <p class="eyebrow">Experience</p>
-      <h2>Career timeline</h2>
-      <div class="timeline" style="margin-top:28px">
-        <div class="tl-item">
-          <h3>Tech Lead &amp; Android Developer · Global premium automotive manufacturer</h3>
-          <div class="when">Jan 2024 – present · via Netlight</div>
-          <p>Universal Garage Door Opener app (tech lead, team of 4), then the shared UI component library used by 15 teams.</p>
-        </div>
-        <div class="tl-item">
-          <h3>Fullstack &amp; Backend Developer · Sambla Group</h3>
-          <div class="when">Feb 2022 – Dec 2023 · via Netlight</div>
-          <p>20+ bank integrations, the My Pages platform and the notification service.</p>
-        </div>
-        <div class="tl-item">
-          <h3>System Architect &amp; Backend Developer · IoT / Edge Computing PoC</h3>
-          <div class="when">Jan – Jul 2022</div>
-          <p>RabbitMQ/MQTT messaging on a Raspberry Pi cluster.</p>
-        </div>
-        <div class="tl-item">
-          <h3>Java Developer · ALSTOM</h3>
-          <div class="when">Jul – Dec 2021</div>
-          <p>Train-control simulator and a log-parser tool made multi-threaded.</p>
-        </div>
-        <div class="tl-item">
-          <h3>M.Sc. Telecommunications Engineering · INSA de Lyon, France</h3>
-          <div class="when">2015 – 2021 · exchange at POSTECH, South Korea (Jan – Jul 2020)</div>
-          <p>Computer science, computer networks and communication systems.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="wrap">
-      <p class="eyebrow">Contact</p>
-      <h2>Let's talk</h2>
-      <p class="lead">I'm open to Fullstack Engineer and Tech Lead roles.</p>
-      <div class="cta">
-        <a class="btn primary" href="mailto:lorenzo.camargo@netlight.com">lorenzo.camargo@netlight.com</a>
-        <a class="btn ghost" href="https://www.linkedin.com/in/lorenzocamargo/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn ghost" href="Lorenzo-Camargo-CV.pdf" download>Download CV</a>
-      </div>
-      <p class="muted" style="margin-top:22px">Reference letters:
-        <a href="letters/reference-letter-universal-garage-door-opener.pdf" target="_blank" rel="noopener">Product Owner, Universal Garage Door Opener</a> ·
-        <a href="letters/reference-letter-sambla.pdf" target="_blank" rel="noopener">Engineering Manager, Sambla Group</a>
-      </p>
-    </div>
-  </section>
 </main>
 
-<footer>
-  <div class="wrap">© <span id="year"></span> Lorenzo Camargo · French-Brazilian engineer · Client details are anonymized where required.</div>
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>© <span id="year">2026</span> Lorenzo Camargo · French-Brazilian engineer · Client details are anonymized where required.</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
 </footer>
 
-<script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-  const root = document.documentElement;
-  const saved = localStorage.getItem('theme');
-  if (saved) root.setAttribute('data-theme', saved);
-  else if (matchMedia('(prefers-color-scheme: dark)').matches) root.setAttribute('data-theme', 'dark');
-  document.getElementById('themeBtn').addEventListener('click', () => {
-    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    localStorage.setItem('theme', next);
-  });
-</script>
 </body>
 </html>
