@@ -42,37 +42,66 @@
 
   <!-- ============ HERO ============ -->
   <section class="hero container">
-    <p class="eyebrow">Fullstack Engineer · Tech Lead</p>
-    <h1>Lorenzo Camargo</h1>
-    <p class="typed">&gt; I build and ship fullstack products<span class="cursor">_</span></p>
-    <p class="lead">
-      Five years across React, Node.js and TypeScript on the web and Kotlin and Jetpack Compose on mobile,
-      from architecture and APIs to CI/CD and cloud. I've led engineers, mentored juniors and kept stakeholders
-      aligned on hard deadlines. With a wide toolkit, I pick the right tool for the problem instead of forcing one.
-    </p>
-    <div class="hero-links">
-      <a class="btn btn-primary" href="#experience">Experience <span aria-hidden="true">↓</span></a>
-      <a class="btn" href="#testimonials">Read recommendations <span aria-hidden="true">→</span></a>
-      <a class="btn btn-ghost" href="Lorenzo-Camargo-CV.pdf" download>CV</a>
+    <div class="hero-grid">
+
+      <div class="hero-text">
+        <p class="eyebrow">Fullstack Engineer · Tech Lead · Lisbon, Portugal</p>
+        <h1>Lorenzo Camargo</h1>
+        <p class="typed">&gt; I build and ship fullstack products<span class="cursor">_</span></p>
+        <p class="lead">
+          Five years across React, Node.js and TypeScript on the web and Kotlin and Jetpack Compose on mobile,
+          from architecture and APIs to CI/CD and cloud. I've led engineers, mentored juniors and kept stakeholders
+          aligned on hard deadlines. With a wide toolkit, I pick the right tool for the problem instead of forcing one.
+        </p>
+        <a class="rec-link" href="#testimonials">Read recommendations →</a>
+
+        <div class="hero-links">
+          <a class="btn btn-primary btn-glow" href="#experience">View my work <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-glow" href="Lorenzo-Camargo-CV.pdf" download>
+            Resume
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <aside class="hero-photo">
+        <div class="photo-frame">
+          <img src="photo.jpg" alt="Portrait of Lorenzo Camargo" width="360" height="450" />
+        </div>
+        <p class="geo"><span class="dot" aria-hidden="true"></span><span data-clock>LISBON · UTC+0</span></p>
+      </aside>
+
     </div>
 
     <ul class="stats">
-      <li><strong>1 month early</strong><span>Greenfield in-car app, fixed manufacturing deadline</span></li>
-      <li><strong>15 teams</strong><span>Consume the UI component library I helped build</span></li>
-      <li><strong>20+</strong><span>Bank APIs integrated into one Node.js platform</span></li>
-      <li><strong>Web + Mobile</strong><span>React/Node.js and Kotlin/Compose, both in production</span></li>
+      <li>
+        <strong class="stat-num"><span data-count="1">1</span><em>month early</em></strong>
+        <span>Greenfield in-car app, fixed manufacturing deadline</span>
+      </li>
+      <li>
+        <strong class="stat-num"><span data-count="15">15</span><em>teams</em></strong>
+        <span>Consume the UI component library I helped build</span>
+      </li>
+      <li>
+        <strong class="stat-num"><span data-count="20">20</span>+<em>bank APIs</em></strong>
+        <span>Integrated into one Node.js platform</span>
+      </li>
+      <li>
+        <strong class="stat-num"><span data-count="5" data-pad="2">05</span>+<em>years</em></strong>
+        <span>Building production apps</span>
+      </li>
     </ul>
   </section>
 
-  <!-- ============ EXPERIENCE ============ -->
+  <!-- ============ 01 EXPERIENCE ============ -->
   <section id="experience" class="section container">
     <header class="section-head reveal">
-      <span class="chip">01 · Experience</span>
-      <h2>Experience</h2>
+      <h2 class="sec-title"><span class="sec-num">01</span> <span class="sec-name">Experience</span></h2>
       <p>Client work is confidential, so these are case studies rather than live demos.</p>
     </header>
 
-    <!-- Experience 1 -->
     <article class="exp reveal">
       <div class="exp-head">
         <h3 class="exp-company">Automotive OEM</h3>
@@ -92,7 +121,6 @@
       </a>
     </article>
 
-    <!-- Experience 2 -->
     <article class="exp reveal">
       <div class="exp-head">
         <h3 class="exp-company">Sambla Group</h3>
@@ -112,7 +140,6 @@
       </a>
     </article>
 
-    <!-- Experience 3 -->
     <article class="exp reveal">
       <div class="exp-head">
         <h3 class="exp-company">ALSTOM</h3>
@@ -133,15 +160,13 @@
     </article>
   </section>
 
-  <!-- ============ SELECTED WORK ============ -->
+  <!-- ============ 02 SELECTED WORK ============ -->
   <section id="work" class="section container">
     <header class="section-head reveal">
-      <span class="chip">02 · Selected Work</span>
-      <h2>Selected Work</h2>
+      <h2 class="sec-title"><span class="sec-num">02</span> <span class="sec-name">Selected Work</span></h2>
       <p>Smaller engagements, research and side projects that round out the picture.</p>
     </header>
 
-    <!-- TODO: replace every REPLACE_ME href with the real link from your old index.html -->
     <div class="work-grid">
 
       <article class="work-card reveal">
@@ -158,7 +183,7 @@
         <p class="meta">Telecom R&amp;D client · System Architect · Jan – Jul 2022</p>
         <p>A RabbitMQ broker on every node and a Python script connecting each Pi over MQTT, so the cluster stays available even when a node fails.</p>
         <ul class="tags"><li>Python</li><li>RabbitMQ</li><li>MQTT</li><li>Kubernetes</li></ul>
-        <a class="link" href="https://github.com/Lolo4ever/REPLACE_ME" target="_blank" rel="noopener">See the GitHub sample project →</a>
+        <a class="link" href="https://github.com/Lolo4ever/edge.computing.cloud.iot" target="_blank" rel="noopener">See the GitHub sample project →</a>
       </article>
 
       <article class="work-card reveal">
@@ -167,6 +192,7 @@
         <p class="meta">INSA Lyon Lean Startup Challenge · Data Modeller · 2021 – 2022</p>
         <p>Winner of the 2021 innovation challenge: a phone app that wirelessly controls pro stage lights, so small venues don't need a lighting engineer.</p>
         <ul class="tags"><li>TypeScript</li><li>Ionic</li><li>IoT</li><li>DMX</li></ul>
+        <!-- TODO: paste the original Stagelight repo URL -->
         <a class="link" href="https://github.com/Lolo4ever/REPLACE_ME" target="_blank" rel="noopener">See the GitHub project →</a>
       </article>
 
@@ -176,7 +202,7 @@
         <p class="meta">POSTECH exchange · INSA de Lyon · Spring 2020</p>
         <p>A 34-page study comparing two single-object video trackers, MDNet (more precise) and GOTURN (faster), and which use case suits each.</p>
         <ul class="tags"><li>Python</li><li>NumPy</li><li>Deep learning</li><li>CNNs</li></ul>
-        <a class="link" href="papers/REPLACE_ME.pdf" target="_blank" rel="noopener">Read the research paper (PDF) →</a>
+        <a class="link" href="papers/cnn-research-paper.pdf" target="_blank" rel="noopener">Read the research paper (PDF) →</a>
       </article>
 
       <article class="work-card reveal">
@@ -185,6 +211,7 @@
         <p class="meta">INSA Lyon Master's Project · Backend Developer · 2019</p>
         <p>The business logic of a three-tier site where students find exchange programs and share reviews: university SSO (CAS), a map and a content database.</p>
         <ul class="tags"><li>Python</li><li>Django</li><li>REST</li><li>MySQL</li></ul>
+        <!-- TODO: paste the original exchange-program repo URL -->
         <a class="link" href="https://github.com/Lolo4ever/REPLACE_ME" target="_blank" rel="noopener">See the GitHub project →</a>
       </article>
 
@@ -195,64 +222,79 @@
         <p>Three protocols built from scratch: TCP-to-UDP file transfer in C, reliable transfer with congestion control in Python, and a group-chat server in Go.</p>
         <ul class="tags"><li>C</li><li>Python</li><li>Go</li><li>UDP &amp; TCP</li></ul>
         <div class="links">
-          <a class="link" href="https://github.com/Lolo4ever/REPLACE_ME" target="_blank" rel="noopener">Sockets in C →</a>
-          <a class="link" href="https://github.com/Lolo4ever/REPLACE_ME" target="_blank" rel="noopener">Reliable UDP in Python →</a>
-          <a class="link" href="https://github.com/Lolo4ever/REPLACE_ME" target="_blank" rel="noopener">Group chat in Go →</a>
+          <a class="link" href="https://github.com/Lolo4ever/PRS" target="_blank" rel="noopener">Sockets in C →</a>
+          <a class="link" href="https://github.com/Lolo4ever/UPD-With-Congestion-Control" target="_blank" rel="noopener">Reliable UDP in Python →</a>
+          <a class="link" href="https://github.com/Lolo4ever/Golang-Messenger" target="_blank" rel="noopener">Group chat in Go →</a>
         </div>
       </article>
 
     </div>
   </section>
 
-  <!-- ============ TOOLBOX ============ -->
+  <!-- ============ 03 TOOLBOX (diagram) ============ -->
   <section id="toolbox" class="section container">
     <header class="section-head reveal">
-      <span class="chip">03 · Toolbox</span>
-      <h2>Toolbox</h2>
+      <h2 class="sec-title"><span class="sec-num">03</span> <span class="sec-name">Toolbox</span></h2>
       <p>A wide toolkit: I pick the right tool for the problem instead of forcing one.</p>
     </header>
 
-    <div class="toolbox-grid">
-      <article class="tool-card reveal">
-        <h3>Programming languages</h3>
+    <!-- DOM order matters: it fills the 3×3 grid around the hub -->
+    <div class="diagram reveal" data-diagram>
+      <svg class="diagram-lines" aria-hidden="true"></svg>
+
+      <div class="hub" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="m8 9 2 2-2 2M12.5 13H15"/>
+        </svg>
+        <strong>Toolbox</strong>
+      </div>
+
+      <article class="tool-card" data-id="languages">
+        <h3><span class="node"></span>Programming languages</h3>
         <ul class="chips"><li>TypeScript</li><li>JavaScript</li><li>Kotlin</li><li>Java</li><li>Python</li><li>C</li><li>Go</li></ul>
       </article>
-      <article class="tool-card reveal">
-        <h3>Web &amp; backend</h3>
+
+      <article class="tool-card" data-id="web">
+        <h3><span class="node"></span>Web &amp; backend</h3>
         <ul class="chips"><li>React</li><li>Node.js / Express</li><li>REST &amp; SOAP</li><li>Microservices</li><li>MySQL</li><li>OAuth2</li><li>HTTPS</li><li>Unit Test</li></ul>
       </article>
-      <article class="tool-card reveal">
-        <h3>Mobile</h3>
+
+      <article class="tool-card" data-id="mobile">
+        <h3><span class="node"></span>Mobile</h3>
         <ul class="chips"><li>Kotlin</li><li>Jetpack Compose</li><li>Coroutines / Flow</li><li>Room</li><li>Hilt</li><li>MVVM</li><li>Instrumented tests</li></ul>
       </article>
-      <article class="tool-card reveal">
-        <h3>Networking &amp; protocols</h3>
+
+      <article class="tool-card" data-id="networking">
+        <h3><span class="node"></span>Networking &amp; protocols</h3>
         <ul class="chips"><li>TCP/IP &amp; UDP sockets</li><li>Congestion control</li><li>Custom protocol design</li><li>Client-server</li><li>MQTT</li><li>RabbitMQ</li><li>Concurrent programming</li></ul>
       </article>
-      <article class="tool-card reveal">
-        <h3>Cloud &amp; DevOps</h3>
+
+      <article class="tool-card" data-id="cloud">
+        <h3><span class="node"></span>Cloud &amp; DevOps</h3>
         <ul class="chips"><li>AWS</li><li>Docker</li><li>GitHub Actions</li><li>CircleCI</li><li>OpenSearch</li><li>Sentry</li><li>Linux</li></ul>
       </article>
-      <article class="tool-card reveal">
-        <h3>Leadership &amp; process</h3>
+
+      <article class="tool-card" data-id="leadership">
+        <h3><span class="node"></span>Leadership &amp; process</h3>
         <ul class="chips"><li>Tech lead</li><li>Stakeholder management</li><li>Mentoring</li><li>Agile / Scrum / Kanban</li><li>TDD</li><li>Roadmapping</li><li>Technical documentation</li></ul>
       </article>
-      <article class="tool-card reveal">
-        <h3>AI-assisted engineering</h3>
+
+      <article class="tool-card" data-id="ai">
+        <h3><span class="node"></span>AI-assisted engineering</h3>
         <ul class="chips"><li>AI prompting</li><li>Claude Skills</li><li>Workflow automation</li></ul>
       </article>
-      <article class="tool-card reveal">
-        <h3>Spoken languages</h3>
+
+      <article class="tool-card" data-id="spoken">
+        <h3><span class="node"></span>Spoken languages</h3>
         <ul class="chips"><li>English (fluent)</li><li>Portuguese (native)</li><li>French (native)</li><li>Spanish (B1)</li><li>Swedish (beginner)</li></ul>
       </article>
     </div>
   </section>
 
-  <!-- ============ WHAT CLIENTS SAY ============ -->
+  <!-- ============ 04 WHAT CLIENTS SAY ============ -->
   <section id="testimonials" class="section container">
     <header class="section-head center reveal">
-      <span class="chip chip-green">Testimonials</span>
-      <h2 class="caps">What clients say</h2>
+      <h2 class="sec-title"><span class="sec-num">04</span> <span class="sec-name">What Clients Say</span></h2>
     </header>
 
     <div class="carousel reveal" data-carousel aria-roledescription="carousel" aria-label="Recommendations">
@@ -270,7 +312,7 @@
               <strong class="t-name">Paul Rosenkranz</strong>
               <span>Product Owner, Universal Garage Door Opener</span>
               <span>Global premium automotive manufacturer · April 2026</span>
-              <a class="link" href="letters/REPLACE_ME_product-owner.pdf" target="_blank" rel="noopener">Read the full reference letter (PDF) →</a>
+              <a class="link" href="letters/reference-letter-universal-garage-door-opener.pdf" target="_blank" rel="noopener">Read the full reference letter (PDF) →</a>
             </figcaption>
           </div>
         </figure>
@@ -287,7 +329,7 @@
               <strong class="t-name">Yamine Ezequiel</strong>
               <span>Engineering Manager</span>
               <span>Sambla Group</span>
-              <a class="link" href="letters/REPLACE_ME_engineering-manager.pdf" target="_blank" rel="noopener">Read the full feedback letter (PDF) →</a>
+              <a class="link" href="letters/reference-letter-sambla.pdf" target="_blank" rel="noopener">Read the full feedback letter (PDF) →</a>
             </figcaption>
           </div>
         </figure>
@@ -300,11 +342,10 @@
     </div>
   </section>
 
-  <!-- ============ CAREER TIMELINE ============ -->
+  <!-- ============ 05 CAREER TIMELINE ============ -->
   <section id="timeline" class="section container">
     <header class="section-head reveal">
-      <span class="chip">05 · Career Timeline</span>
-      <h2>Career Timeline</h2>
+      <h2 class="sec-title"><span class="sec-num">05</span> <span class="sec-name">Career Timeline</span></h2>
     </header>
 
     <ol class="timeline">
@@ -336,17 +377,21 @@
     </ol>
   </section>
 
-  <!-- ============ GET IN TOUCH ============ -->
+  <!-- ============ 06 GET IN TOUCH ============ -->
   <section id="contact" class="section container">
     <div class="contact reveal">
-      <span class="chip">06 · Get in touch</span>
-      <h2>Get in touch</h2>
+      <h2 class="sec-title"><span class="sec-num">06</span> <span class="sec-name">Get in touch</span></h2>
       <p class="lead">I'm open to Fullstack Engineer and Tech Lead roles. Let's talk.</p>
       <div class="hero-links">
-        <a class="btn btn-primary" href="mailto:lorenzo.camargo@netlight.com">lorenzo.camargo@netlight.com</a>
+        <a class="btn btn-primary btn-glow" href="mailto:lorenzoca41@gmail.com">lorenzoca41@gmail.com</a>
         <a class="btn" href="https://www.linkedin.com/in/lorenzocamargo/" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn" href="https://github.com/Lolo4ever" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn btn-ghost" href="Lorenzo-Camargo-CV.pdf" download>Download CV</a>
+        <a class="btn btn-ghost" href="Lorenzo-Camargo-CV.pdf" download>
+          Resume
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+          </svg>
+        </a>
       </div>
     </div>
   </section>
