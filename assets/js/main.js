@@ -101,31 +101,19 @@
       }
     }
 
-    /* ---------- Toolbox diagram (hub + spokes + ring) ---------- */
+    /* ---------- Toolbox diagram (hub + animated spokes) ---------- */
     const diagram = document.querySelector("[data-diagram]");
     if (diagram) {
       const svg = diagram.querySelector(".diagram-lines");
       const hub = diagram.querySelector(".hub");
       const cards = [...diagram.querySelectorAll(".tool-card")];
-      const byId = Object.fromEntries(cards.map((c) => [c.dataset.id, c]));
-      // neighbours around the 3×3 grid, clockwise
-      const ring = ["languages", "web", "mobile", "cloud", "spoken", "ai", "leadership", "networking"];
-      const wide = window.matchMedia("(min-width: 901px)");
       const NS = "http://www.w3.org/2000/svg";
 
       const box = (el) => {
         const r = el.getBoundingClientRect();
         const b = diagram.getBoundingClientRect();
         const x = r.left - b.left, y = r.top - b.top;
-        return { x, y, w: r.width, h: r.height, cx: x + r.width / 2, cy: y + r.height / 2 };
-      };
-      const addLine = (x1, y1, x2, y2, type, ids) => {
-        const l = document.createElementNS(NS, "line");
-        l.setAttribute("x1", x1); l.setAttribute("y1", y1);
-        l.setAttribute("x2", x2); l.setAttribute("y2", y2);
-        l.setAttribute("class", `line ${type}`);
-        l.dataset.ids = ids.join(" ");
-        svg.appendChild(l);
+        return { cx: x + r.width / 2, cy: y + r.height / 2 };
       };
 
       const draw = () => {
@@ -133,40 +121,24 @@
         svg.setAttribute("viewBox", `0 0 ${b.width} ${b.height}`);
         svg.innerHTML = "";
         const h = box(hub);
-
-        // spokes: hub → every category (cards sit on top and hide the overlap)
+        // one dashed spoke from the hub to every category (cards sit on top and hide the overlap)
         cards.forEach((c) => {
           const r = box(c);
-          addLine(h.cx, h.cy, r.cx, r.cy, "spoke", [c.dataset.id]);
+          const l = document.createElementNS(NS, "line");
+          l.setAttribute("x1", h.cx); l.setAttribute("y1", h.cy);
+          l.setAttribute("x2", r.cx); l.setAttribute("y2", r.cy);
+          l.setAttribute("class", "line spoke");
+          l.dataset.id = c.dataset.id;
+          svg.appendChild(l);
         });
-
-        // ring: category → neighbouring category (desktop grid only)
-        if (wide.matches) {
-          ring.forEach((id, i) => {
-            const nextId = ring[(i + 1) % ring.length];
-            const a = box(byId[id]), n = box(byId[nextId]);
-            const horizontal = Math.abs(n.cx - a.cx) > Math.abs(n.cy - a.cy);
-            if (horizontal) {
-              const x1 = n.cx > a.cx ? a.x + a.w : a.x;
-              const x2 = n.cx > a.cx ? n.x : n.x + n.w;
-              addLine(x1, a.cy, x2, n.cy, "ring", [id, nextId]);
-            } else {
-              const y1 = n.cy > a.cy ? a.y + a.h : a.y;
-              const y2 = n.cy > a.cy ? n.y : n.y + n.h;
-              addLine(a.cx, y1, n.cx, y2, "ring", [id, nextId]);
-            }
-          });
-        }
       };
 
-      // hover: highlight a category and everything linked to it
+      // hover / focus: highlight a category and its spoke
       cards.forEach((c) => {
         const on = () => {
           diagram.classList.add("has-hl");
           c.classList.add("active");
-          svg.querySelectorAll(".line").forEach((l) => {
-            l.classList.toggle("hl", l.dataset.ids.split(" ").includes(c.dataset.id));
-          });
+          svg.querySelectorAll(".line").forEach((l) => l.classList.toggle("hl", l.dataset.id === c.dataset.id));
         };
         const off = () => {
           diagram.classList.remove("has-hl");
